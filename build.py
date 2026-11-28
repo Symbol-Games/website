@@ -20,7 +20,7 @@ MAIL = "support@symbolinteractive.com.tr"
 PRESS_MAIL = "press@symbolinteractive.com.tr"
 PRIVACY_MAIL = "privacy@symbolinteractive.com.tr"  # privacy policy and account deletion
 CONTROLLER = "Cem Tezgelen"  # The law needs it in the privacy policy (KVKK Art. 10, GDPR Art. 13) and nowhere else: the user is not to be named on the site (2026-11-05). That page stays out of search.
-NOINDEX = {"privacy"}
+NOINDEX = {"privacy", "mr-privacy", "mr-terms"}  # Monarch Rush's pair too: the privacy page names the controller, and the game is not announced yet
 UPDATED = {"tr": "19 Kasım 2026", "en": "19 November 2026"}  # privacy policy, terms and deletion pages
 # What the guides show comes from the game itself: tools/export_game.py writes this file.
 GAMEDATA = json.loads((ROOT / "data" / "game.json").read_text(encoding="utf-8"))
@@ -40,6 +40,11 @@ PAGES = {
     "privacy": {"tr": "gizlilik.html", "en": "en/privacy.html"},
     "terms": {"tr": "kullanim-kosullari.html", "en": "en/terms.html"},
     "delete": {"tr": "hesap-silme.html", "en": "en/delete-account.html"},
+    # Monarch Rush's legal pages: the game links /monarch-rush/gizlilik and /monarch-rush/kosullar (PermissionWindowUi). A folder's index.html
+    # answers both with and without the slash on GitHub Pages (/x 301s to /x/). The owner allowed these two pages on 2026-11-28; the game is
+    # otherwise unannounced, so they stay out of search and the sitemap (NOINDEX) and nothing links to them.
+    "mr-privacy": {"tr": "monarch-rush/gizlilik/index.html", "en": "en/monarch-rush/privacy/index.html"},
+    "mr-terms": {"tr": "monarch-rush/kosullar/index.html", "en": "en/monarch-rush/terms/index.html"},
     "news": {"tr": "yenilikler.html", "en": "en/news.html"},
     "guide": {"tr": "rehber.html", "en": "en/guide.html"},
     "makingof": {"tr": "yapim-hikayesi.html", "en": "en/making-of.html"},
@@ -1151,6 +1156,364 @@ DELETE_INTRO = {
     "en": '<p class="lede">How to delete your Star Jars Sort Deluxe account and cloud save, and what is deleted and what remains.</p><p>The account and cloud save arrive with version 1.0.0 of the game. Earlier test versions have no account; your progress is only on your phone and goes when you uninstall the game.</p>',
 }
 
+# ---------------------------------------------------------------- Monarch Rush: privacy policy and terms of use
+# From the proposal in the game's repo (Docs/gizlilik-onerisi.md, Plan 33) checked against its code on 2026-11-28 (branch p32-silahlar):
+# what is written here is what the code sends. Lines the proposal marked "verify" (Unity's own retention, roles and regions) are left out
+# or said only as far as the code shows. When the game turns on an interstitial, a cloud save or an in-game delete, these pages change first.
+
+MR_UPDATED = {"tr": "28 Kasım 2026", "en": "28 November 2026"}
+
+MR_PRIVACY_SUMMARY = {
+    "tr": ("Kısaca", [
+        "Oynamak için adını, e-postanı ya da telefon numaranı istemeyiz. İlerlemen yalnızca telefonunda saklanır.",
+        "Skorların, oyunun verdiği bir takma adla (örneğin Monarch 1234) herkese açık sıralama tablolarına gider. Tablolar ve birlikte oyun için Unity senin için anonim bir oyuncu hesabı açar.",
+        "Birlikte oyunda sohbet yoktur. Koşunun bilgileri yalnızca koşu sürerken iki telefon arasında gider.",
+        "Türkiye'de, Avrupa Ekonomik Alanı'nda, Birleşik Krallık'ta ve İsviçre'de analitik ve kişiselleştirilmiş reklam yalnızca izin verirsen çalışır.",
+        "İzin yaşının altındaysan (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, örneğin Birleşik Krallık'ta 13, Fransa'da 15, Almanya'da 16; diğer ülkelerde 16) izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır.",
+        "Satın almaları Apple ve Google yönetir; kart bilgilerini hiç görmeyiz. Bilgilerini para karşılığında satmayız."]),
+    "en": ("In short", [
+        "We never ask for your name, email or phone number to play. Your progress is kept only on your phone.",
+        "Your scores go to public leaderboards under a nickname the game gives you (for example Monarch 1234). For the leaderboards and co-op, Unity creates an anonymous player account for you.",
+        "There is no chat in co-op. Information about a run travels between the two phones only while the run lasts.",
+        "In Türkiye, the European Economic Area, the UK and Switzerland, analytics and personalised ads run only if you allow them.",
+        "If you are under the age of consent (18 in Türkiye; in the EEA and the UK your country's own, between 13 and 16, for example 13 in the UK, 15 in France, 16 in Germany; 16 elsewhere), you are not asked for consent; analytics and personalised ads stay off.",
+        "Apple and Google handle purchases; we never see your card details. We don't sell your information for money."]),
+}
+
+MR_PRIVACY = {
+    "tr": [
+        ("kapsam", "Bu politika neyi kapsar", f'''
+<p>Bu politika, Symbol Interactive'in mobil oyunu <strong>Monarch Rush</strong>'ı iOS ve Android'de, test sürümleri dahil, kapsar: hangi bilgileri neden işlediğimizi, kimlerin aldığını, ne kadar saklandığını ve haklarını anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki aydınlatma metnimiz ve Avrupa'daki oyuncular için GDPR'ın istediği bilgilendirme budur.</p>
+<p>Star Jars Sort Deluxe'ün kendi <a href="{u("privacy", "tr")}">gizlilik politikası</a> vardır. Bu sitenin (symbolinteractive.com.tr) kendisi için o sayfadaki <a href="{u("privacy", "tr")}#site">"Bu site" bölümü</a> geçerlidir.</p>'''),
+        ("sorumlu", "Veri sorumlusu ve iletişim", f'''
+<p>Veri sorumlusu <strong>{CONTROLLER}</strong>'dir: Symbol Interactive adıyla oyun geliştiren bireysel geliştirici, Aydın, Türkiye.</p>
+<p>Her soru ve istek için: {mailto(to=PRIVACY_MAIL)}. Yazılı başvuru yapmak istersen posta adresimizi e-postayla isteyebilirsin.</p>'''),
+        ("bilgiler", "Hangi bilgileri, neden işliyoruz", '''
+<p>Bilgiler oyun çalışırken, oyunun ve içindeki hizmet sağlayıcı kütüphanelerinin (SDK) yardımıyla otomatik olarak toplanır; bize e-posta yazarsan e-postayla. Hangi bilginin hangi ülkede hangi izinle işlendiği <a href="#hukuki-sebepler">hukuki sebepler</a> ve <a href="#izinler">izinler</a> bölümlerinde.</p>
+<h3>Telefonundaki kayıt</h3>
+<p>İlerlemen (hesap seviyen, Taç ve Nişan'ların, açtığın şampiyonlar, eklentilerin, görevlerin ve en iyi skorların), ayarların ve izin tercihlerin telefonunda saklanır. Bulut kaydı yoktur: oyun bu kaydı bize ya da bir sunucuya göndermez. Oyunu telefonundan kaldırırsan bu kayıt da silinir.</p>
+<h3>Yaş sorusu</h3>
+<p>Oyun doğum yılını gerektiği ilk anda sorar: bir izin sormadan önce ya da Taçla sandık açmak istediğinde. "Söylemek istemiyorum" da diyebilirsin. Telefonunda yalnızca yaş grubun (13'ten küçük, izin yaşından küçük ya da daha büyük; izin yaşı Türkiye'de 18, AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, diğer ülkelerde 16) ve 18 yaşını doldurup doldurmadığın saklanır. Doğum yılın hiçbir yere gönderilmez; yaş grubun da bize gelmez. Reklam ortaklarına yalnızca, reklamları buna göre seçmeleri için bir işaret gider (<a href="#cocuklar">çocuklar ve gençler</a>).</p>
+<h3>Oyuncu hesabı</h3>
+<p>Sıralama tabloları ve birlikte oyun için oyun, Unity Gaming Services'te (Unity Authentication) senin için anonim bir oyuncu hesabı açar: ilk skorun gönderildiğinde, sıralamayı açtığında ya da birlikte oyuna girdiğinde. Bu hesabın yalnızca Unity'nin verdiği rastgele bir oyuncu kimliği vardır; bu kimlik ve bir oturum belirteci telefonunda saklanır. Senden ad, e-posta ya da başka bir hesap bilgisi istenmez; hesap Apple, Google ya da başka bir hesaba bağlanmaz. Her internet bağlantısında olduğu gibi Unity'nin sunucuları bu sırada IP adresini görür.</p>
+<h3>Sıralama tabloları</h3>
+<p>Oyunda dört sıralama tablosu vardır: haftalık tablo (normal koşularda düşürdüğün düşman sayısı), günlük koşu tablosu (günlük koşunun skoru), haftalık meydan okuma tablosu (meydan okumanın skoru) ve birlikte oyun tablosu (birlikte koşularda düşürülen düşman sayısı). En az 30 saniye süren her koşu bittiğinde oyun sonucunu kendiliğinden ilgili tabloya gönderir; oyunu açtığında da bu dönemin en iyi skorlarını yeniden gönderir. Tablo her oyuncunun o dönemdeki en iyi skorunu tutar. Giden bilgiler: Unity oyuncu kimliğin, takma adın, skorun, koşunun haritası, kademesi, şampiyonu, süresi ve hangi hafta ya da güne ait olduğu.</p>
+<p>Takma adını oyun verir: "Monarch" ve dört rakam (örneğin Monarch 1234). Ad, telefonunda tutulan rastgele bir numaradan üretilir; gerçek adın ya da başka bir bilgin kullanılmaz ve serbest yazılan ad yoktur. Her tablonun ilk 50 satırı takma ad, skor, harita, kademe, şampiyon ve koşu süresiyle bütün oyunculara gösterilir; kendi satırını da sen görürsün. Haftalık tablolar her pazartesi, günlük koşu tablosu her gün 00:00'da (UTC) sıfırlanır; eski dönemin satırları oyunda gösterilmez.</p>
+<h3>Birlikte oyun</h3>
+<p>İki kişilik birlikte koşuda biriniz bir oda kurar; Unity odaya bir kod verir, öbürü bu kodu girerek katılır. Rastgele eşleştirme yoktur: kodu bilmeyen biri odaya giremez. Odayı Unity'nin oturum hizmeti (Multiplayer Services) yönetir ve iki telefon birbirine Unity'nin aktarım sunucuları (Relay) üzerinden bağlanır. Bunun için iki oyuncunun Unity oyuncu kimliği Unity'ye gider ve Unity'nin sunucuları IP adreslerini görür.</p>
+<p>Odaya katılan oyuncunun telefonu, odayı kuranınkine takma adını, seçtiği şampiyonu ve yalnızca o odaya ait rastgele bir anahtarı gönderir; bu anahtar, bağlantı koparsa koltuğa başkasının değil, yalnızca onun dönebilmesi içindir. Koşu boyunca bu telefon saniyede 20 kez kumanda hareketlerini ve dokunuşlarını gönderir. Odayı kuran telefon koşuyu hesaplar ve öbür telefona saniyede 10 kez koşunun anlık durumunu gönderir: birimlerin ve mermilerin yeri, yönü, sağlığı ve ne yaptığı, kurulan yapılar, koşunun saati ve o ana kadar kazanılanlar. İki oyuncu birbirinin takma adını ve şampiyonunu görür. Bu bilgiler yalnızca koşu sürerken iki telefon arasında gider gelir; oyun bunları bir sunucuya kaydetmez. Sesli ya da yazılı sohbet yoktur. Birlikte koşunun sonucu birlikte oyun tablosuna gider (yukarıda).</p>
+<h3>Satın almalar</h3>
+<p>Oyunda bazı öğeleri (örneğin şampiyonları) gerçek parayla satın alabilirsin. Ödemeyi App Store ya da Google Play alır; kart bilgilerini hiç görmeyiz. Mağazadan yalnızca satın alma makbuzunu (hangi ürün, işlem numarası, zaman) alırız; öğeyi vermek için makbuzu telefonunda doğrularız. Analitik açıksa hangi ürünü aldığın Firebase Analytics'e de gider.</p>
+<h3>Reklamlar</h3>
+<p>Oyun, Unity LevelPlay aracılığıyla ironSource Ads, Unity Ads ve Google AdMob reklamları gösterir. Şu an yalnızca ödüllü reklamlar vardır: ikinci şans, kartları yeniden çekmek, koşu sonunda Taç'ı ikiye katlamak, düşen şampiyonu hemen kaldırmak ya da günlük sandık gibi bir ödül için izlemeyi kendin seçtiğin reklamlar. Geçiş reklamı ve banner reklam yoktur; geçiş reklamını açarsak bu politikayı önceden güncelleriz.</p>
+<p>Bu servisler reklamları seçmek, göstermek, saymak ve dolandırıcılığı önlemek için IP adresini ve ona dayanan yaklaşık konumunu, cihaz bilgilerini (model, işletim sistemi, dil gibi), reklamlarla etkileşimini ve izin verdiysen reklam kimliğini (Android'de reklam kimliği; iOS'ta IDFA, yalnızca uygulama takibine izin verirsen) işler. Bunun için reklamlar telefonunda biraz bilgi saklar ve okur; örneğin aynı reklamın art arda gösterilmemesi ve sahte gösterimlerin ayıklanması için. Reklamlar kişiselleştirilmese de bu böyledir. Kişiselleştirilmiş reklamda reklam ortakları, ilgi alanlarını tahmin etmek için bu bilgileri başka uygulama ve sitelerden gelen bilgilerle birleştirebilir; kişiselleştirilmiş reklam olmadan reklamlar ilgi alanlarına göre seçilmez. Unity oyuncu kimliğini ve takma adını reklam ortaklarına vermeyiz. Analitik açıksa reklam gösterimlerinin gelirini (reklam ağı, reklam türü, tutar) Firebase Analytics'te ölçeriz.</p>
+<h3>Analitik</h3>
+<p>Oyunu geliştirmek ve zorluğunu dengelemek için Google Firebase Analytics kullanırız. Analytics; oyundaki etkileşimlerini (koşuların başlaması ve bitmesi, çağ atlamaları, seçilen kartlar, alınan yükseltmeler, görevler, sandıklar, reklam teklifleri ve izlenen reklamlar, satın almalar), cihaz ve uygulama bilgilerini (model, işletim sistemi, uygulama sürümü, dil), oyunun bu telefondaki kopyasına özgü bir kimliği ve IP adresinden çıkarılan yaklaşık konumu (ülke ve şehir düzeyinde) işler. Analytics reklam kimliğini toplamaz; bu bilgiler Unity oyuncu kimliğine ya da takma adına bağlanmaz. Türkiye'de, Avrupa Ekonomik Alanı'nda (AEA), Birleşik Krallık'ta ve İsviçre'de Analytics yalnızca izin verirsen çalışır; izin vermezsen hiç veri toplamaz.</p>
+<h3>Çökme raporları</h3>
+<p>Hataları bulup düzeltmek için Firebase Crashlytics kullanırız. Oyun çöktüğünde ya da bir hata kaydettiğinde Crashlytics; hata kaydını, teşhis bilgilerini (cihaz modeli, işletim sistemi ve uygulama sürümü, bellek durumu, zaman) ve rastgele bir kurulum kimliğini alır. AEA'da, Birleşik Krallık'ta ve İsviçre'de çökme raporları yalnızca izin verirsen gönderilir.</p>
+<h3>Uzaktan ayarlar</h3>
+<p>Firebase Remote Config ile oyunun bazı ayarlarını (örneğin reklam sınırlarını ve izin pencerelerinin hangi koşudan sonra çıkacağını) güncelleme yayınlamadan değiştiririz. Ayarlar herkes için aynıdır, kişiye göre seçilmez. Bunun için Firebase, oyunun bu kurulumuna özgü bir kimlik (Firebase kurulum kimliği) kullanır.</p>
+<h3>İzin tercihlerin</h3>
+<p>Verdiğin ya da vermediğin izinler telefonunda saklanır; böylece her açılışta yeniden sorulmaz ve reklam ortaklarına iletilebilir.</p>
+<h3>Destek yazışmaları</h3>
+<p>Bize e-posta yazarsan, adresini ve mesajını yalnızca cevap vermek ve isteğini yerine getirmek için kullanırız.</p>'''),
+        ("hukuki-sebepler", "Hangi hukuki sebeple", table("Her amacın hukuki sebebi", ["Amaç", "KVKK", "GDPR (AEA, Birleşik Krallık, İsviçre)"], [
+            ("Oyuncu hesabı, sıralama tabloları ve birlikte oyun", "Sözleşmenin kurulması ve ifası (m. 5/2-c)", "Sözleşme (m. 6/1-b)"),
+            ("Satın almalar", "Sözleşmenin kurulması ve ifası (m. 5/2-c)", "Sözleşme (m. 6/1-b)"),
+            ("Destek yazışmaları ve hak başvuruları", "Sözleşmenin ifası; hukuki yükümlülük (m. 5/2-c, ç)", "Sözleşme; hukuki yükümlülük (m. 6/1-b, c)"),
+            ("Analitik", "Açık rıza (m. 5/1)", "Rıza (m. 6/1-a)"),
+            ("Kişiselleştirilmiş reklam", "Açık rıza (m. 5/1)", "Rıza (m. 6/1-a), Google'ın rıza mesajıyla"),
+            ("Reklamların gösterilmesi, sayılması, dolandırıcılığın önlenmesi", "Meşru menfaat (m. 5/2-f)", "Meşru menfaat (m. 6/1-f); telefona bilgi yazılması ve okunması rıza mesajındaki seçimine göre"),
+            ("Çökme raporları", "Meşru menfaat (m. 5/2-f)", "Rıza (m. 6/1-a)"),
+            ("Uzaktan ayarlar", "Meşru menfaat (m. 5/2-f)", "Meşru menfaat (m. 6/1-f)"),
+            ("Yetkili makamların yasal talepleri", "Kanunlarda öngörülme; hukuki yükümlülük (m. 5/2-a, ç)", "Hukuki yükümlülük (m. 6/1-c)"),
+        ]) + '''
+<p>Meşru menfaatimiz, oyunu çalışır, güvenli, dengeli ve ücretsiz tutmaktır. Bu işlemeye itiraz edebilirsin.</p>
+<p><strong>Diğer ülkelerde</strong> analitik ve çökme raporları meşru menfaatimize dayanır; kişiselleştirilmiş reklam, telefonunun ayarlarına (iOS'ta takip izni, Android'de reklam kimliği) ve ülkenin yasasının tanıdığı vazgeçme haklarına göre çalışır. Analitiği Ayarlar → Gizlilik seçenekleri'nden kapatabilirsin.</p>
+<p><strong>Zorunlu olan ve olmayan.</strong> Oyuncu hesabı ve sıralama tabloları oyunun parçasıdır: internete bağlıyken skorların takma adınla kendiliğinden tablolara gider. Birlikte oyunu kullanıp kullanmamak senin seçimindir. Analitik, izin sorulan yerlerde çökme raporları ve kişiselleştirilmiş reklam isteğe bağlıdır; reddetmen oyunu oynamanı engellemez.</p>
+<p><strong>Otomatik kararlar.</strong> Hakkında hukuki ya da benzer önemde sonuç doğuran, yalnızca otomatik işlemeye dayanan bir karar vermeyiz. Kişiselleştirilmiş reklama izin verdiysen reklam ortakları ilgi alanlarını tahmin etmek için profil oluşturur.</p>'''),
+        ("izinler", "İzinleri nerede ve nasıl soruyoruz", '''
+<ul>
+<li><strong>Türkiye:</strong> oyun kendi izin kartlarında, her birini gerektiği ilk anda sorar, açılışta sormaz: analitiği ilk koşularından birini bitirip ana ekrana dönerken, kişiselleştirilmiş reklamı ilk reklamdan önce. Bunlar ayrı sorulardır; izin vermezsen ikisi de kapalı kalır.</li>
+<li><strong>AEA, Birleşik Krallık ve İsviçre:</strong> oyunun izin kartı analitiği ve çökme raporlarını ilk koşularından birini bitirip ana ekrana dönerken sorar; Google'ın rıza mesajı reklam ortaklarını ve reklam kişiselleştirmesini ilk reklamdan önce sorar. Reklamlar yalnız orada kabul edersen kişiselleştirilir. Google'ın mesajı gösterilemezse ya da kabul etmezsen reklamlar kişiselleştirilmez; ödül için reklam izlemeye yine devam edebilirsin.</li>
+<li><strong>ABD'nin gizlilik yasası olan eyaletleri:</strong> Google'ın eyalet mesajıyla, bilgilerinin kişiselleştirilmiş reklam için kullanılmasını (yasanın deyişiyle "satılmasını" ya da "paylaşılmasını") reddedebilirsin.</li>
+<li><strong>iOS:</strong> reklam kimliği (IDFA) yalnızca Apple'ın uygulama takibi sorusuna izin verirsen kullanılır. Bu soru, oyunun kısa bir açıklamasından sonra ve yalnızca kişiselleştirilmiş reklama izin verdiysen gelir; yaşın küçükse hiç sorulmaz.</li>
+<li><strong>İzin yaşının altındakiler</strong> (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkeye göre 13–16; diğer ülkelerde 16): izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır.</li>
+</ul>
+<p>Seçimini istediğin an, her ülkede, Ayarlar → <strong>Gizlilik seçenekleri</strong>'nden değiştirebilirsin. Burada bu politikanın ve kullanım koşullarının bağlantıları ve yaşın küçük değilse analitik anahtarı bulunur; Türkiye'de kişiselleştirilmiş reklam, AEA'da, Birleşik Krallık'ta ve İsviçre'de çökme raporları ve Google'ın mesajı açılabildiğinde reklam ayarları, ABD'de "satış" ya da "paylaşım"ı reddetme de buradadır. Her ülkede telefonunun ayarlarını da kullanabilirsin: iOS'ta Ayarlar → Gizlilik ve Güvenlik → Takip'ten oyunun takip iznini kapatabilir, Android'de telefon ayarlarının reklamlar bölümünden reklam kimliğini silebilir ya da sıfırlayabilirsin. İznini geri alman, o ana kadar yapılan işlemeyi etkilemez.</p>'''),
+        ("alicilar", "Kimler alır", '''
+<p>Bilgilerini kimseye para karşılığında satmayız. Yukarıdaki işler için bilgiler şu şirketlere gider:</p>
+<ul>
+<li><strong>Google</strong> (Google LLC ve bağlı şirketleri). Firebase Crashlytics, Remote Config ve Analytics'te Google, bilgileri bizim adımıza ve talimatımızla işleyen <strong>veri işleyendir</strong>. AdMob'da ve Google Play'de Google, bilgileri kendi amaçları için de kullanan ayrı bir <strong>veri sorumlusudur</strong>. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>, <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik</a>, <a href="https://policies.google.com/technologies/partner-sites">Google'ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullandığı</a>.</li>
+<li><strong>Unity</strong> (Unity Technologies ve bağlı şirketleri; ironSource bir Unity şirketidir): oyuncu hesabı, sıralama tabloları ve birlikte oyunun oda ve aktarım hizmetleri için Unity Gaming Services; reklamlar için LevelPlay, Unity Ads ve ironSource Ads. Unity, reklam verilerinin ayrı bir veri sorumlusudur. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity'nin oyuncu ve uygulama kullanıcısı gizlilik politikası</a>.</li>
+<li><strong>Apple</strong> (Apple Inc. ve bağlı şirketleri): App Store ve satın almalar; Apple ayrı bir veri sorumlusudur. <a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a>.</li>
+<li><strong>Yöncü Bilişim Çözümleri</strong> (Türkiye): bize yazdığın e-postaları barındıran posta hizmeti. Bizim adımıza işleyen <strong>veri işleyendir</strong>.</li>
+</ul>
+<p><strong>Diğer oyuncular.</strong> Sıralama tablolarında bütün oyuncular takma adını, skorunu ve koşunun haritasını, kademesini, şampiyonunu ve süresini görür. Birlikte oyunda ortağın takma adını ve şampiyonunu görür. Unity oyuncu kimliğin oyunda kimseye gösterilmez.</p>
+<p>Bir yasa ya da yetkili bir makamın kararı gerektirirse bilgileri yetkili kurum ve kuruluşlarla da paylaşırız.</p>'''),
+        ("yurt-disi", "Yurt dışına aktarım", '''
+<p>Bilgilerin Türkiye dışında işlenir: oyuncu hesabın, sıralama tabloları ve birlikte oyunun bağlantısı Unity'nin; analitik, çökme raporları, uzaktan ayarlar ve reklam verileri Google'ın ve Unity'nin başta Amerika Birleşik Devletleri olmak üzere çeşitli ülkelerdeki sunucularında. Bu aktarımlar yukarıda yazılan amaçlarla ve yalnızca yukarıdaki şirketlere yapılır. Türkiye'den yurt dışına aktarım KVKK'nın 9. maddesine tabidir.</p>
+<p>AEA'daki, Birleşik Krallık'taki ve İsviçre'deki oyuncular için ABD'ye aktarımlar, alıcı sertifikalıysa (Google gibi) AB-ABD Veri Gizliliği Çerçevesi'ne ve onun Birleşik Krallık ve İsviçre uzantılarına, değilse (Unity gibi) Avrupa Komisyonu'nun standart sözleşme hükümlerine dayanır. Bu güvencelerin bir kopyasını bize yazarak isteyebilirsin.</p>'''),
+        ("saklama", "Ne kadar saklıyoruz", '''
+<ul>
+<li><strong>Telefonundaki kayıt, yaş grubun ve izin tercihlerin:</strong> telefonunda, oyunu kaldırana kadar.</li>
+<li><strong>Unity oyuncu hesabın:</strong> silinmesini isteyene kadar (<a href="#silme">verilerini silmek</a>).</li>
+<li><strong>Sıralama tabloları:</strong> haftalık tablolar her pazartesi, günlük koşu tablosu her gün sıfırlanır; eski dönemin satırları oyunda gösterilmez. Unity'de kalan eski satırların, silinmesini istediğinde hesabınla birlikte silinir.</li>
+<li><strong>Birlikte oyun:</strong> koşunun bilgileri koşu bitince oyun tarafından saklanmaz.</li>
+<li><strong>Analitik:</strong> olay verileri en geç 14 ay sonra silinir. Bunlardan üretilen, kimseyi tanıtmayan toplu sayılar (örneğin günlük oyuncu sayısı) daha uzun kalabilir.</li>
+<li><strong>Çökme raporları:</strong> 90 gün.</li>
+<li><strong>Firebase kurulum kimliği:</strong> 270 gün kullanılmazsa Firebase tarafından silinir.</li>
+<li><strong>Reklam ortakları:</strong> kendi politikalarındaki sürelerle (bağlantılar yukarıda).</li>
+<li><strong>Satın almalar:</strong> aldığın öğeler telefonundaki kaydın parçası olarak saklanır. Apple ve Google kendi satın alma kayıtlarını kendi politikalarına göre tutar.</li>
+<li><strong>Destek yazışmaları:</strong> iş bittikten sonra en geç bir yıl içinde silinir.</li>
+</ul>
+<p>Süre dolunca bilgiler silinir ya da kimseyi tanıtmayacak biçimde anonim hâle getirilir.</p>'''),
+        ("haklar", "Hakların", f'''
+<p>KVKK'nın 11. maddesine göre şu hakların var: kişisel verilerinin işlenip işlenmediğini öğrenme; işlendiyse bilgi isteme; işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme; yurt içinde ya da yurt dışında kimlere aktarıldığını bilme; eksik ya da yanlışsa düzeltilmesini isteme; kanundaki şartlar varsa silinmesini ya da yok edilmesini isteme; düzeltme ve silme işlemlerinin bilgilerin aktarıldığı kişilere bildirilmesini isteme; yalnızca otomatik sistemlerle yapılan bir analizin aleyhine bir sonuç doğurmasına itiraz etme ve kanuna aykırı işleme yüzünden zarara uğradıysan zararının giderilmesini isteme.</p>
+<p>AEA'da, Birleşik Krallık'ta ya da İsviçre'deysen GDPR ve benzeri yasalara göre bilgilerine erişme, düzeltilmesini ya da silinmesini isteme, işlemenin kısıtlanmasını isteme, bilgilerini taşınabilir bir biçimde alma, meşru menfaate dayanan işlemeye itiraz etme ve verdiğin rızayı istediğin an geri alma hakların da var. Yaşadığın ülkenin yasası sana başka haklar da tanıyorsa (örneğin Brezilya'da LGPD), onları da aynı yoldan kullanabilirsin.</p>
+<h3>Nasıl başvurursun</h3>
+<ul>
+<li><strong>E-postayla:</strong> {mailto(to=PRIVACY_MAIL)} adresine yaz. Unity'deki bilgilerini bulabilmemiz için sıralama ekranında kendi satırında görünen takma adını (örneğin Monarch 1234) ve hangi tabloda, yaklaşık ne zaman oynadığını ekle.</li>
+<li><strong>Yazılı olarak:</strong> posta adresimizi e-postayla isteyebilirsin.</li>
+</ul>
+<p>Başvurunu en geç 30 gün içinde, ücretsiz ve yazılı olarak (e-postayla) cevaplarız. Kimliğinden emin olmamız gerekirse ek bilgi isteyebiliriz.</p>
+<p><strong>Şikâyet.</strong> Başvurun reddedilirse, cevabımızı yetersiz bulursan ya da süresinde cevap vermezsek, cevabı öğrendiğin tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gün içinde <a href="https://www.kvkk.gov.tr">Kişisel Verileri Koruma Kurulu</a>'na şikâyette bulunabilirsin. Avrupa'daysan yaşadığın ülkenin veri koruma otoritesine şikâyette bulunabilirsin.</p>'''),
+        ("abd", "ABD'deki oyuncular", '''
+<p>Bilgilerini para karşılığında satmayız. Ancak ABD'nin bazı eyalet yasaları (Kaliforniya'nın CCPA'sı gibi), reklam ortaklarının kişiselleştirilmiş reklam için tanımlayıcıları almasını "satış" ya da "paylaşım" sayar. Bu yasal anlamda, kişiselleştirilmiş reklam için Unity'ye ve Google'a şu kategorilerdeki bilgileri "satmış" ya da "paylaşmış" sayılabiliriz: tanımlayıcılar (reklam kimliği, IP adresi), uygulama içi etkinlik (reklamlarla etkileşim) ve yaklaşık konum. Bunu oyunun Ayarlar → Gizlilik seçenekleri satırından ya da telefonunun reklam ayarlarından reddedebilirsin.</p>
+<p>Topladığımız bilgi kategorileri, kaynakları (sen ve telefonun), amaçları ve saklama süreleri yukarıdaki bölümlerde. Hassas kişisel bilgi toplamayız. 16 yaşından küçüklerin bilgilerini bilerek satmaz ya da paylaşmayız.</p>
+<p>Eyaletinin yasası sana hangi bilgileri topladığımızı öğrenme, düzeltilmesini ya da silinmesini isteme, satışı ve paylaşımı reddetme ve reddedilen bir talebe itiraz etme hakları verebilir. Bunun için bize e-postayla yazman yeterli. Bu haklarını kullandığın için sana farklı davranmayız.</p>'''),
+        ("silme", "Verilerini silmek", f'''
+<p><strong>Telefonundaki kayıt.</strong> Oyunu telefonundan kaldırırsan ilerlemen, ayarların ve izin tercihlerin silinir. Bu, Unity'deki oyuncu hesabını ve tablolardaki satırlarını silmez.</p>
+<p><strong>Unity oyuncu hesabın ve tablo satırların.</strong> {mailto("Monarch Rush veri silme", PRIVACY_MAIL)} adresine konusu <strong>Monarch Rush veri silme</strong> olan bir e-posta gönder ve sıralama ekranında kendi satırında görünen takma adını (örneğin Monarch 1234), hangi tabloda ve yaklaşık ne zaman oynadığını ekle. Hesabını bu bilgilerle bulur, Unity oyuncu hesabını ve tablolardaki satırlarını en geç 30 gün içinde siler, bittiğinde sana e-postayla haber veririz. Takma adını bilmiyorsan hangi hesabın senin olduğunu bulamayabiliriz; bu yüzden oyunu kaldırmadan önce yazman iyi olur.</p>
+<p><strong>Kalanlar.</strong> Firebase Analytics ve Crashlytics kayıtları Unity hesabına değil, oyunun telefondaki kopyasına özgü kimliklere bağlıdır ve yukarıdaki sürelerle kendiliğinden silinir. Reklam ortakları reklam için işledikleri bilgileri kendi politikalarına göre saklar ve siler; telefonunun ayarlarından reklam kimliğini silebilir ya da sıfırlayabilirsin. Apple ve Google satın alma kayıtlarını kendi politikalarına göre tutar. Silme için bize yazdıysan yazışmamız iş bittikten sonra en geç bir yıl içinde silinir.</p>'''),
+        ("cocuklar", "Çocuklar ve gençler", f'''
+<p>Monarch Rush 13 yaş ve üzeri içindir; 13 yaşından küçük çocuklara yönelik değildir. Oyun doğum yılını gerektiği ilk anda (bir izin sormadan ya da Taçla sandık açmadan önce) sorar ve buna göre davranır; "Söylemek istemiyorum" diyen küçük sayılır:</p>
+<ul>
+<li><strong>İzin yaşının altındaysan (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, örneğin Birleşik Krallık'ta 13, Fransa'da 15, Almanya'da 16; diğer ülkelerde 16):</strong> izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır, iOS'ta takip sorusu gösterilmez. AEA'da, Birleşik Krallık'ta ve İsviçre'de çökme raporları da gönderilmez. Reklamlar ilgi alanlarına göre seçilmez.</li>
+<li><strong>13 yaşından küçüksen:</strong> bunlara ek olarak reklam ortaklarına seni çocuk olarak işlemeleri bildirilir.</li>
+<li><strong>18 yaşından küçüksen ya da yaşını söylemediysen:</strong> Taçla sandık açamazsın (<a href="{u("mr-terms", "tr")}">kullanım koşulları</a>).</li>
+</ul>
+<p>13 yaşından küçük bir çocuğun bilgilerinin bize ulaştığını düşünüyorsan {mailto(to=PRIVACY_MAIL)} adresine yaz; bilgileri sileriz.</p>'''),
+        ("guvenlik", "Güvenlik", '''
+<p>Hesap, sıralama, analitik ve reklam bilgileri telefonunla sunucular arasında şifreli bağlantıyla (HTTPS/TLS) gider. Kart bilgilerini hiç görmeyiz. Bir veri ihlali olursa yasaların istediği şekilde Kurul'a ve gerekirse sana haber veririz.</p>'''),
+        ("degisiklikler", "Değişiklikler", '''
+<p>Bu politikayı değiştirirsek güncel hâlini bu sayfada, yeni tarihiyle yayınlarız. Yeni bir amaç izin gerektiriyorsa iznini yeniden sorarız.</p>'''),
+    ],
+    "en": [
+        ("scope", "What this policy covers", f'''
+<p>This policy covers Symbol Interactive's mobile game <strong>Monarch Rush</strong> on iOS and Android, test versions included: what information it processes and why, who receives it, how long it is kept and what your rights are. It is our privacy notice under Türkiye's Personal Data Protection Law No. 6698 (KVKK) and the information the GDPR requires for players in Europe.</p>
+<p>Star Jars Sort Deluxe has its own <a href="{u("privacy", "en")}">privacy policy</a>. For this website (symbolinteractive.com.tr) itself, the <a href="{u("privacy", "en")}#site">"This website" section</a> of that page applies.</p>'''),
+        ("controller", "Data controller and contact", f'''
+<p>The data controller is <strong>{CONTROLLER}</strong>, an individual developer making games as Symbol Interactive, Aydın, Türkiye.</p>
+<p>For any question or request: {mailto(to=PRIVACY_MAIL)}. If you want to apply in writing by post, ask us for our postal address by email.</p>'''),
+        ("information", "What information we process, and why", '''
+<p>Information is collected automatically while the game runs, through the game and the service providers' libraries (SDKs) inside it; and by email if you write to us. Which information is processed where and on what basis is in <a href="#legal-bases">legal bases</a> and <a href="#consent">consent</a>.</p>
+<h3>Your save on your phone</h3>
+<p>Your progress (your account level, your Taç and Medals, the champions you've unlocked, your add-ons, your quests and your best scores), your settings and your consent choices are kept on your phone. There is no cloud save: the game doesn't send this save to us or to any server. If you remove the game from your phone, the save is deleted too.</p>
+<h3>Age question</h3>
+<p>The game asks for your year of birth the first time it needs it: before asking for a permission, or when you want to open a chest with Taç. You can also say "I'd rather not say". Only your age group (under 13, under the age of consent, or older; the age of consent is 18 in Türkiye, your country's own between 13 and 16 in the EEA and the UK, and 16 elsewhere) and whether you are 18 or over are kept on your phone. Your year of birth is never sent anywhere, and your age group doesn't reach us either. Ad partners receive only a signal, so that they choose ads accordingly (<a href="#children">children and teenagers</a>).</p>
+<h3>Player account</h3>
+<p>For the leaderboards and co-op, the game creates an anonymous player account for you in Unity Gaming Services (Unity Authentication): when your first score is sent, when you open the leaderboards or when you join co-op. All this account has is a random player ID given by Unity; this ID and a session token are kept on your phone. We don't ask you for a name, email or any other account details, and the account isn't linked to an Apple, Google or any other account. As with any internet connection, Unity's servers see your IP address at this point.</p>
+<h3>Leaderboards</h3>
+<p>The game has four leaderboards: the weekly board (the number of enemies you fell in normal runs), the daily run board (the daily run's score), the weekly challenge board (the challenge's score) and the co-op board (the number of enemies felled in co-op runs). Whenever a run that lasted at least 30 seconds ends, the game sends its result to the board it belongs to by itself; when you open the game, it also sends the current period's best scores again. A board keeps each player's best score in the period. What is sent: your Unity player ID, your nickname, your score, the run's map, tier, champion and length, and which week or day it belongs to.</p>
+<p>The game gives you your nickname: "Monarch" and four digits (for example Monarch 1234). It is made from a random number kept on your phone; your real name and other information about you are not used, and there are no typed names. The top 50 lines of each board are shown to all players with the nickname, score, map, tier, champion and run length; you also see your own line. The weekly boards reset every Monday, and the daily run board every day, at 00:00 (UTC); lines from earlier periods are not shown in the game.</p>
+<h3>Co-op</h3>
+<p>In a two-player co-op run, one of you creates a room; Unity gives the room a code, and the other joins by entering it. There is no random matchmaking: someone who doesn't know the code can't enter the room. The room is managed by Unity's session service (Multiplayer Services), and the two phones connect to each other through Unity's relay servers (Relay). For this, both players' Unity player IDs go to Unity, and Unity's servers see their IP addresses.</p>
+<p>The joining player's phone sends the phone that created the room the player's nickname, the champion they picked and a random key that belongs to that room only; the key is there so that, if the connection drops, only that player, and nobody else, can take the seat again. During the run, this phone sends its joystick movements and taps 20 times a second. The phone that created the room runs the game and sends the other phone the run's current state 10 times a second: the position, facing, health and action of units and projectiles, the buildings built, the run's clock and what has been earned so far. The two players see each other's nickname and champion. This information travels between the two phones only while the run lasts; the game doesn't save it to any server. There is no voice or text chat. The result of a co-op run goes to the co-op board (above).</p>
+<h3>Purchases</h3>
+<p>You can buy some items in the game (champions, for example) with real money. The App Store or Google Play takes the payment; we never see your card details. From the store we receive only the purchase receipt (which product, the transaction ID, the time), which we check on your phone to give you the item. If analytics is on, which product you bought also goes to Firebase Analytics.</p>
+<h3>Ads</h3>
+<p>The game shows ads from ironSource Ads, Unity Ads and Google AdMob through Unity LevelPlay. At present there are only rewarded ads: ads you choose to watch for a reward, such as a second chance, redrawing the cards, doubling the Taç at the end of a run, raising a fallen champion at once, or the daily chest. There are no interstitial ads and no banner ads; if we turn interstitial ads on, we will update this policy first.</p>
+<p>To choose, show and count ads and to prevent fraud, these services process your IP address and the approximate location it suggests, device information (such as model, operating system and language), how you interact with ads and, if you allow it, your advertising ID (the advertising ID on Android; the IDFA on iOS, only if you allow app tracking). For this, ads store and read a little information on your phone, for example so the same ad isn't shown again and again and fake impressions are filtered out; this happens even when ads aren't personalised. For personalised ads, ad partners may combine this with information from other apps and websites to guess your interests; without personalisation, ads are not chosen by your interests. We never give your Unity player ID or nickname to ad partners. If analytics is on, we measure ad revenue (ad network, ad format, amount) in Firebase Analytics.</p>
+<h3>Analytics</h3>
+<p>To improve the game and balance its difficulty we use Google Firebase Analytics. Analytics processes how you interact with the game (runs started and finished, age-ups, cards picked, upgrades bought, quests, chests, ad offers and ads watched, purchases), device and app information (model, operating system, app version, language), an ID unique to the game's copy on this phone, and the approximate location derived from your IP address (country and city level). Analytics does not collect the advertising ID, and this information is not linked to your Unity player ID or nickname. In Türkiye, the European Economic Area (EEA), the UK and Switzerland, Analytics runs only if you allow it; if you don't, it collects nothing.</p>
+<h3>Crash reports</h3>
+<p>To find and fix bugs we use Firebase Crashlytics. When the game crashes or logs an error, Crashlytics receives the error log, diagnostic information (device model, operating system and app version, memory state, time) and a random installation ID. In the EEA, the UK and Switzerland, crash reports are sent only if you allow it.</p>
+<h3>Remote settings</h3>
+<p>With Firebase Remote Config we change some of the game's settings (for example ad limits, and after which run the consent windows appear) without releasing an update. The settings are the same for everyone, not chosen per person. For this, Firebase uses an ID unique to this installation of the game (the Firebase installation ID).</p>
+<h3>Your consent choices</h3>
+<p>The permissions you give or refuse are stored on your phone, so that you aren't asked at every launch and so that they can be passed on to ad partners.</p>
+<h3>Support emails</h3>
+<p>If you write to us, we use your address and message only to answer you and carry out your request.</p>'''),
+        ("legal-bases", "Legal bases", table("The legal basis for each purpose", ["Purpose", "KVKK", "GDPR (EEA, UK, Switzerland)"], [
+            ("Player account, leaderboards and co-op", "Entering into and performing a contract (Art. 5(2)(c))", "Contract (Art. 6(1)(b))"),
+            ("Purchases", "Entering into and performing a contract (Art. 5(2)(c))", "Contract (Art. 6(1)(b))"),
+            ("Support emails and rights requests", "Performing a contract; legal obligation (Art. 5(2)(c), (ç))", "Contract; legal obligation (Art. 6(1)(b), (c))"),
+            ("Analytics", "Explicit consent (Art. 5(1))", "Consent (Art. 6(1)(a))"),
+            ("Personalised ads", "Explicit consent (Art. 5(1))", "Consent (Art. 6(1)(a)), through Google's consent message"),
+            ("Showing and counting ads, preventing fraud", "Legitimate interests (Art. 5(2)(f))", "Legitimate interests (Art. 6(1)(f)); storing and reading information on the phone follows your choice in the consent message"),
+            ("Crash reports", "Legitimate interests (Art. 5(2)(f))", "Consent (Art. 6(1)(a))"),
+            ("Remote settings", "Legitimate interests (Art. 5(2)(f))", "Legitimate interests (Art. 6(1)(f))"),
+            ("Lawful requests from authorities", "Required by law; legal obligation (Art. 5(2)(a), (ç))", "Legal obligation (Art. 6(1)(c))"),
+        ]) + '''
+<p>Our legitimate interest is keeping the game working, safe, balanced and free to play. You can object to this processing.</p>
+<p><strong>In other countries</strong> analytics and crash reports rely on our legitimate interests; personalised ads follow your phone's settings (app tracking on iOS, the advertising ID on Android) and the opt-out rights your country's law gives you. You can turn analytics off in Settings → Privacy options.</p>
+<p><strong>What is required and what is not.</strong> The player account and the leaderboards are part of the game: while you are online, your scores go to the leaderboards under your nickname by themselves. Whether you play co-op is your choice. Analytics, crash reports where we ask, and personalised ads are optional; refusing them doesn't stop you playing.</p>
+<p><strong>Automated decisions.</strong> We make no decision based solely on automated processing that has legal or similarly significant effects on you. If you allow personalised ads, ad partners build a profile to guess your interests.</p>'''),
+        ("consent", "Where and how we ask for consent", '''
+<ul>
+<li><strong>Türkiye:</strong> the game asks on its own consent cards, each at the moment it's first needed, and neither at launch: analytics on your way back to the main screen after one of your first runs, personalised ads before the first ad. They are separate questions, and both are off unless you allow them.</li>
+<li><strong>EEA, UK and Switzerland:</strong> the game's consent card asks about analytics and crash reports on your way back to the main screen after one of your first runs; Google's consent message asks about ad partners and ad personalisation before the first ad. Ads are personalised only if you agree there. If Google's message can't be shown, or you don't agree, ads are not personalised, and you can still watch an ad for a reward.</li>
+<li><strong>US states with privacy laws:</strong> Google's state message lets you opt out of your information being used for personalised ads (a "sale" or "sharing" in those laws' words).</li>
+<li><strong>iOS:</strong> the advertising ID (IDFA) is used only if you allow app tracking when Apple's prompt asks. The prompt comes after a short explanation from the game, and only if you allowed personalised ads; if you are under age, it is never shown.</li>
+<li><strong>Under the age of consent</strong> (18 in Türkiye; 13–16 by country in the EEA and the UK; 16 elsewhere): no consent is asked; analytics and personalised ads stay off.</li>
+</ul>
+<p>You can change your choice at any time in Settings → <strong>Privacy options</strong>, in every country. It holds the links to this policy and the terms and, unless you are under age, the analytics switch; in Türkiye also personalised ads, in the EEA, the UK and Switzerland also crash reports and, when Google's message is available, ad settings, in the US also the opt-out from "sale" or "sharing". Everywhere, you can also use your phone's settings: on iOS, turn off tracking for the game in Settings → Privacy &amp; Security → Tracking; on Android, delete or reset your advertising ID in the ads section of your phone's settings. Withdrawing consent does not affect processing that took place before.</p>'''),
+        ("recipients", "Who receives it", '''
+<p>We don't sell your information to anyone for money. For the purposes above, information goes to these companies:</p>
+<ul>
+<li><strong>Google</strong> (Google LLC and its affiliates). For Firebase Crashlytics, Remote Config and Analytics, Google is our <strong>processor</strong>, acting on our behalf and instructions. For AdMob and Google Play, Google is a separate <strong>controller</strong> that also uses information for its own purposes. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>, <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
+<li><strong>Unity</strong> (Unity Technologies and its affiliates; ironSource is a Unity company): Unity Gaming Services for the player account, the leaderboards and co-op's room and relay services; LevelPlay, Unity Ads and ironSource Ads for ads. Unity is a separate controller of ad data. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>.</li>
+<li><strong>Apple</strong> (Apple Inc. and its affiliates): the App Store and purchases; Apple is a separate controller. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+<li><strong>Yöncü Bilişim Çözümleri</strong> (Türkiye): the mail service that hosts the emails you send us. It is our <strong>processor</strong>, acting on our behalf.</li>
+</ul>
+<p><strong>Other players.</strong> On the leaderboards, all players see your nickname, your score and the run's map, tier, champion and length. In co-op, your partner sees your nickname and champion. Your Unity player ID is not shown to anyone in the game.</p>
+<p>If a law or a decision of a competent authority requires it, we also share information with the competent authorities.</p>'''),
+        ("transfers", "Transfers abroad", '''
+<p>Your information is processed outside Türkiye: your player account, the leaderboards and the co-op connection on Unity's servers, and analytics, crash reports, remote settings and ad data on Google's and Unity's servers, in several countries, mainly the United States. These transfers are made for the purposes above and only to the companies above. Transfers from Türkiye are subject to Article 9 of the KVKK.</p>
+<p>For players in the EEA, the UK and Switzerland, transfers to the United States rely on the EU-US Data Privacy Framework and its UK and Swiss extensions where the recipient is certified (such as Google), and otherwise on the European Commission's standard contractual clauses (such as Unity). You can ask us for a copy of these safeguards.</p>'''),
+        ("retention", "How long we keep it", '''
+<ul>
+<li><strong>Your save on your phone, your age group and your consent choices:</strong> on your phone, until you remove the game.</li>
+<li><strong>Your Unity player account:</strong> until you ask us to delete it (<a href="#deleting">deleting your data</a>).</li>
+<li><strong>Leaderboards:</strong> the weekly boards reset every Monday and the daily run board every day; lines from earlier periods are not shown in the game. Earlier lines still held by Unity are deleted with your account when you ask us to delete it.</li>
+<li><strong>Co-op:</strong> the game doesn't keep a run's information once the run ends.</li>
+<li><strong>Analytics:</strong> event data is deleted after 14 months at the latest. Aggregate figures made from it that identify no one (daily player counts, for example) may be kept longer.</li>
+<li><strong>Crash reports:</strong> 90 days.</li>
+<li><strong>Firebase installation ID:</strong> deleted by Firebase after 270 days without use.</li>
+<li><strong>Ad partners:</strong> for the periods in their own policies (linked above).</li>
+<li><strong>Purchases:</strong> the items you bought are kept as part of the save on your phone. Apple and Google keep their own purchase records under their own policies.</li>
+<li><strong>Support emails:</strong> deleted within a year of the matter being closed.</li>
+</ul>
+<p>When a period ends, the information is deleted or made anonymous so that it identifies no one.</p>'''),
+        ("rights", "Your rights", f'''
+<p>Under Article 11 of the KVKK you can: learn whether your personal data is processed; if it is, ask for information about it; learn why it is processed and whether it is used for that purpose; know who receives it in Türkiye or abroad; have it corrected if it is incomplete or wrong; have it deleted or destroyed where the law's conditions are met; have corrections and deletions passed on to whoever received it; object to a result against you that comes solely from automated analysis; and claim compensation if unlawful processing has harmed you.</p>
+<p>If you are in the EEA, the UK or Switzerland, the GDPR and similar laws also give you the right to access your information, have it corrected or deleted, restrict its processing, receive it in a portable format, object to processing based on legitimate interests and withdraw your consent at any time. If the law where you live gives you other rights (for example the LGPD in Brazil), you can use them the same way.</p>
+<h3>How to apply</h3>
+<ul>
+<li><strong>By email:</strong> write to {mailto(to=PRIVACY_MAIL)}. So that we can find your information at Unity, include the nickname shown on your own line in the leaderboards (for example Monarch 1234), and which board you played on and roughly when.</li>
+<li><strong>In writing:</strong> ask us for our postal address by email.</li>
+</ul>
+<p>We answer within 30 days, free of charge, in writing (by email). If we need to be sure who you are, we may ask for more information.</p>
+<p><strong>Complaints.</strong> If your application is refused, you find our answer inadequate or we don't answer in time, you can complain to the <a href="https://www.kvkk.gov.tr">Personal Data Protection Board</a> in Türkiye within 30 days of learning our answer, and in any case within 60 days of your application. If you are in Europe, you can complain to the data protection authority of the country you live in.</p>'''),
+        ("us", "Players in the United States", '''
+<p>We don't sell your information for money. But some US state laws (such as California's CCPA) count ad partners receiving identifiers for personalised advertising as a "sale" or "sharing". In that legal sense, we may "sell" or "share" these categories of information with Unity and Google for personalised ads: identifiers (advertising ID, IP address), in-app activity (how you interact with ads) and approximate location. You can opt out in the game's Settings → Privacy options row, or in your phone's ad settings.</p>
+<p>The categories of information we collect, their sources (you and your phone), purposes and retention periods are in the sections above. We collect no sensitive personal information. We do not knowingly sell or share the information of anyone under 16.</p>
+<p>Your state's law may give you the right to know what information we collect, to have it corrected or deleted, to opt out of sale and sharing, and to appeal a refused request. Just email us. We won't treat you differently for using these rights.</p>'''),
+        ("deleting", "Deleting your data", f'''
+<p><strong>The save on your phone.</strong> If you remove the game from your phone, your progress, settings and consent choices are deleted. This does not delete your Unity player account or your lines on the leaderboards.</p>
+<p><strong>Your Unity player account and leaderboard lines.</strong> Email {mailto("Monarch Rush data deletion", PRIVACY_MAIL)} with the subject line <strong>Monarch Rush data deletion</strong> and include the nickname shown on your own line in the leaderboards (for example Monarch 1234), which board it was on and roughly when you played. We find your account with these details, delete your Unity player account and your leaderboard lines within 30 days and email you when it's done. If you don't know your nickname, we may not be able to find which account is yours, so it's best to write to us before you remove the game.</p>
+<p><strong>What remains.</strong> Records in Firebase Analytics and Crashlytics are tied not to your Unity account but to IDs unique to the game's copy on your phone, and they are deleted on their own after the periods above. Ad partners keep and delete what they processed for ads under their own policies; you can delete or reset your advertising ID in your phone's settings. Apple and Google keep records of your purchases under their own policies. If you wrote to us to delete your data, the emails we exchanged are deleted within a year of the matter being closed.</p>'''),
+        ("children", "Children and teenagers", f'''
+<p>Monarch Rush is for ages 13 and up; it is not directed at children under 13. The game asks for your year of birth the first time it needs it (before asking for a permission or before you open a chest with Taç) and acts on it; "I'd rather not say" counts as under age:</p>
+<ul>
+<li><strong>If you are under the age of consent (18 in Türkiye; in the EEA and the UK your country's own, between 13 and 16, for example 13 in the UK, 15 in France, 16 in Germany; 16 elsewhere):</strong> no consent is asked; analytics and personalised ads stay off and the iOS tracking prompt is not shown. In the EEA, the UK and Switzerland crash reports are not sent either. Ads are not chosen by your interests.</li>
+<li><strong>Under 13:</strong> in addition, ad partners are told to treat you as a child.</li>
+<li><strong>Under 18, or if you haven't given your age:</strong> you can't open chests with Taç (<a href="{u("mr-terms", "en")}">terms of use</a>).</li>
+</ul>
+<p>If you think a child under 13 has given us information, write to {mailto(to=PRIVACY_MAIL)} and we will delete it.</p>'''),
+        ("security", "Security", '''
+<p>Account, leaderboard, analytics and ad information travels between your phone and the servers over encrypted connections (HTTPS/TLS). We never see your card details. If a data breach happens, we notify the authorities and, where needed, you, as the law requires.</p>'''),
+        ("changes", "Changes", '''
+<p>If we change this policy, we publish the new version on this page with its new date. If a new purpose needs your consent, we ask for it again.</p>'''),
+    ],
+}
+
+MR_TERMS = {
+    "tr": [
+        ("biz", "Biz kimiz", f'''
+<p>Monarch Rush'ı Symbol Interactive adıyla bireysel bir geliştirici geliştirir ve yayımlar (Aydın, Türkiye; {mailto()}); kimliği <a href="{u("mr-privacy", "tr")}">Monarch Rush gizlilik politikasında</a> yazar. Bu koşullarda "biz" bu geliştiriciyi anlatır.</p>
+<p>Oyunu App Store'dan indirdiysen Apple'ın standart <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Lisanslı Uygulama Son Kullanıcı Lisans Sözleşmesi</a> da geçerlidir; oyunu kullanma lisansı konusunda bu koşullarla farklılık olursa Apple'ın sözleşmesi esas alınır. Google Play'den indirdiysen Google Play'in hizmet şartları da geçerlidir.</p>'''),
+        ("yas", "Yaş", '''
+<p>Monarch Rush 13 yaş ve üzeri içindir. 18 yaşından küçüksen satın alma yapmadan önce anne, baba ya da vasinden izin al.</p>'''),
+        ("lisans", "Oyunu kullanma hakkın", '''
+<p>Sana oyunu kendi cihazlarında, kişisel ve ticari olmayan amaçla oynaman için kişisel, devredilemez ve münhasır olmayan bir kullanım hakkı veriyoruz. Oyunun kodu, çizimleri, modelleri, animasyonları, sesleri ve metinleri bize ya da lisans verenlerimize aittir. Yasaların açıkça izin verdiği durumlar dışında oyunu kopyalayamaz, değiştiremez, tersine mühendislikle çözemez, kiralayamaz ya da satamazsın.</p>'''),
+        ("ogeler", "Oyun içi öğeler", '''
+<p>Oyunda Taç ve Nişan gibi oyun içi paralar, şampiyonlar, eklentiler, sandıklar ve dirilme eşyaları gibi öğeler kazanabilir ya da satın alabilirsin. Bunlar yalnızca oyunda kullanılan bir lisanstır:</p>
+<ul>
+<li>Gerçek para değerleri yoktur; paraya çevrilemez, satılamaz ve başka bir oyuncuya aktarılamaz.</li>
+<li>Sandıklardan rastgele eklentiler çıkar. Taçla sandık açmak Belçika'da ve 18 yaşından küçük ya da yaşını söylemeyen oyunculara kapalıdır; oyunda kazandığın sandıkları herkes açabilir.</li>
+<li>Oyunu dengeli tutmak için öğelerin oyundaki fiyatlarını, miktarlarını ve etkilerini değiştirebiliriz; satın aldığın bir paketin içeriğini sonradan geri alıp azaltmayız.</li>
+<li>Şampiyonlar gibi kalıcı satın almalar App Store ya da Google Play hesabına bağlıdır. Aynı mağaza hesabıyla yeni bir telefonda ya da oyunu yeniden yükledikten sonra görünmezse bize yaz.</li>
+<li>Diğer öğeler ve ilerlemen yalnızca telefonunda saklanır; bulut kaydı yoktur. Oyunu silersen ya da telefon değiştirirsen bunlar kaybolabilir.</li>
+<li>Hileyle ya da bir hatayı kötüye kullanarak elde edilen öğeleri ve skorları düzeltebilir ya da kaldırabiliriz.</li>
+</ul>'''),
+        ("satin-alma", "Satın almalar ve fiyatlar", '''
+<p>Satın almaları App Store ya da Google Play üzerinden yaparsın; ödemeyi, vergileri ve makbuzu mağaza yönetir ve satın alma mağazanın koşullarına da tabidir. Fiyatlar mağazada, ülkenin para birimiyle ve vergiler dahil gösterilir; ülkeden ülkeye farklı olabilir. Satın aldığın bir şey oyuna gelmezse bize yaz; satın alma tarihini ve mağazanın gönderdiği makbuzu eklemen yeterli. Mağaza bir satın almayı iade ederse, o satın almanın verdiği öğe oyundan geri alınır.</p>'''),
+        ("iade", "İade ve cayma hakkı", '''
+<p>Ödemeleri mağazalar aldığı için iadeyi de mağazalar yapar: App Store için <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google Play için <a href="https://support.google.com/googleplay/answer/2479637">Google Play iade sayfası</a>.</p>
+<p>Türkiye'de tüketiciysen, Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesine göre elektronik ortamda anında ifa edilen hizmetlerde ve tüketiciye anında teslim edilen gayrimaddi mallarda cayma hakkı yoktur; oyun içi satın almalar ödeme onaylanınca hemen teslim edilir. Avrupa Birliği'nde ve Birleşik Krallık'ta da dijital içeriğin teslimine senin açık onayınla başlandığında cayma hakkı sona erer. Bunlar, hiç teslim edilmeyen ya da hatalı bir ürün için yasal haklarını ve mağazaların kendi iade kurallarını etkilemez.</p>'''),
+        ("reklamlar", "Reklamlar", f'''
+<p>Oyun ücretsizdir ve reklamlarla desteklenir. Şu an oyunda yalnızca ödüllü reklamlar vardır: bir ödül için reklam izleyip izlememek senin seçimindir. Reklamların içeriğini reklam ağları seçer; uygunsuz bir reklam görürsen bize yaz. Reklamlarla ilgili bilgiler <a href="{u("mr-privacy", "tr")}">gizlilik politikasında</a>.</p>'''),
+        ("cevrimici", "Sıralama ve birlikte oyun", f'''
+<p>Skorların, oyunun verdiği takma adla herkese açık sıralama tablolarında görünür. Birlikte oyunun oda kodunu yalnızca birlikte oynamak istediğin kişiyle paylaş. Bu özellikler internet bağlantısı ve Unity'nin hizmetleri ile çalışır; her zaman kesintisiz çalışacaklarını garanti edemeyiz. Hangi bilgilerin gittiği <a href="{u("mr-privacy", "tr")}">gizlilik politikasında</a>.</p>'''),
+        ("adil", "Adil oyun", '''
+<p>Hile yapmak, oyunu değiştiren ya da kendi kendine oynayan araçlar kullanmak, telefondaki kaydı değiştirmek, bir hatayı bilerek kötüye kullanmak ve oyunun ya da kullandığı hizmetlerin sunucularına zarar vermeye çalışmak yasaktır. Bunu görürsek ilgili skorları tablolardan kaldırabilir, öğeleri düzeltebilir ya da çevrimiçi özelliklere erişimini kapatabiliriz. Bir hata bulursan bize haber vermen bizi çok sevindirir.</p>'''),
+        ("degisiklik", "Oyundaki değişiklikler ve oyunun sona ermesi", '''
+<p>Oyunu güncelleyerek içerik ekleyebilir, değiştirebilir ya da kaldırabiliriz. Satın alınabilir öğeleri olan bir oyunu tamamen kapatmaya karar verirsek bunu en az 30 gün önceden bu sitede duyururuz.</p>'''),
+        ("sorumluluk", "Sorumluluk", '''
+<p>Oyunu özenle yapıyoruz ama her cihazda kesintisiz ve hatasız çalışacağını garanti edemeyiz. Kanunun izin verdiği ölçüde, oyunun kullanımından doğan dolaylı zararlardan sorumlu değiliz. Kastımızla ya da ağır ihmalimizle verdiğimiz zararlardan ve tüketici olarak vazgeçilemeyen haklarından doğan sorumluluğumuz saklıdır.</p>'''),
+        ("hukuk", "Uygulanacak hukuk ve uyuşmazlıklar", '''
+<p>Bu koşullara Türk hukuku uygulanır. Başka bir ülkede tüketiciysen o ülkenin tüketiciyi koruyan zorunlu kuralları da geçerlidir. Bir sorun olursa önce bize yaz; çoğu şeyi birlikte çözebiliriz. Türkiye'de tüketiciysen, 6502 sayılı Tüketicinin Korunması Hakkında Kanun'daki parasal sınırlar içinde tüketici hakem heyetine, bu sınırların üstünde tüketici mahkemesine başvurabilirsin.</p>'''),
+        ("gizlilik", "Gizlilik", f'''
+<p>Hangi bilgileri neden işlediğimiz <a href="{u("mr-privacy", "tr")}">Monarch Rush gizlilik politikasında</a>.</p>'''),
+        ("degisiklikler", "Bu koşulların değişmesi", f'''
+<p>Bu koşulları değiştirirsek yeni hâlini bu sayfada yeni tarihiyle yayınlarız; değişiklikler yayınlandıkları tarihten sonraki kullanım için geçerlidir. Sorular için: {mailto()}.</p>'''),
+    ],
+    "en": [
+        ("us", "Who we are", f'''
+<p>Monarch Rush is made and published as Symbol Interactive by an individual developer (Aydın, Türkiye; {mailto()}), identified in the <a href="{u("mr-privacy", "en")}">Monarch Rush privacy policy</a>. "We" in these terms means that developer.</p>
+<p>If you downloaded the game from the App Store, Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> also applies; where it and these terms differ about the licence to use the game, Apple's agreement prevails. If you downloaded it from Google Play, Google Play's terms of service also apply.</p>'''),
+        ("age", "Age", '''
+<p>Monarch Rush is for ages 13 and up. If you are under 18, ask a parent or guardian before you buy anything.</p>'''),
+        ("licence", "Your right to use the game", '''
+<p>We give you a personal, non-transferable, non-exclusive right to play the game on your own devices for personal, non-commercial purposes. The game's code, art, models, animation, sound and text belong to us or our licensors. Except where the law expressly allows it, you may not copy, modify, reverse-engineer, rent or sell the game.</p>'''),
+        ("items", "Virtual items", '''
+<p>In the game you can earn or buy virtual currency such as Taç and Medals, and items such as champions, add-ons, chests and revive items. They are a licence to use inside the game only:</p>
+<ul>
+<li>They have no real-money value; they can't be cashed out, sold or transferred to another player.</li>
+<li>Chests hold random add-ons. Opening chests with Taç is not available in Belgium, or to players under 18 or who haven't given their age; anyone can open the chests they earn in the game.</li>
+<li>To keep the game balanced we may change their in-game prices, amounts and effects; we won't take back or reduce what a pack you bought gave you.</li>
+<li>Permanent purchases such as champions belong to your App Store or Google Play account. If one doesn't appear with the same store account on a new phone or after you reinstall the game, write to us.</li>
+<li>Other items and your progress are kept only on your phone; there is no cloud save. They can be lost if you delete the game or change phones.</li>
+<li>We may correct or remove items and scores obtained by cheating or by exploiting a bug.</li>
+</ul>'''),
+        ("purchases", "Purchases and prices", '''
+<p>You buy through the App Store or Google Play; the store handles payment, taxes and receipts, and the purchase is also subject to the store's terms. Prices are shown in the store, in your country's currency and including taxes; they can differ between countries. If something you bought doesn't arrive in the game, write to us with the purchase date and the receipt the store sent you. If the store refunds a purchase, the item it gave you is taken back in the game.</p>'''),
+        ("refunds", "Refunds and the right of withdrawal", '''
+<p>The stores take the payments, so the stores handle refunds: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> for the App Store, and <a href="https://support.google.com/googleplay/answer/2479637">Google Play's refund page</a> for Google Play.</p>
+<p>If you are a consumer in Türkiye, under Article 15 of the Distance Contracts Regulation there is no right of withdrawal for services performed instantly online or intangible goods delivered instantly; in-game purchases are delivered as soon as the payment is confirmed. In the European Union and the UK, too, the right of withdrawal ends once delivery of digital content has begun with your express consent. None of this affects your legal rights for a product that is never delivered or is faulty, or the stores' own refund rules.</p>'''),
+        ("ads", "Ads", f'''
+<p>The game is free and supported by ads. At present the game has only rewarded ads: whether you watch an ad for a reward is your choice. Ad networks choose the ads' content; if you see an inappropriate ad, tell us. How ads use information is in the <a href="{u("mr-privacy", "en")}">privacy policy</a>.</p>'''),
+        ("online", "Leaderboards and co-op", f'''
+<p>Your scores appear on public leaderboards under the nickname the game gives you. Share a co-op room code only with the person you want to play with. These features need an internet connection and Unity's services; we can't promise they will always work without interruption. What information is sent is in the <a href="{u("mr-privacy", "en")}">privacy policy</a>.</p>'''),
+        ("fair-play", "Fair play", '''
+<p>Cheating, using tools that modify the game or play it for you, changing the save on your phone, knowingly exploiting a bug, and trying to harm the servers of the game or of the services it uses are not allowed. If we see this, we may remove the scores involved from the leaderboards, correct the items involved, or turn off your access to the online features. If you find a bug, telling us makes our day.</p>'''),
+        ("ending", "Changes to the game and ending a game", '''
+<p>We may add, change or remove content through updates. If we decide to shut down a game that has items for sale, we will announce it on this site at least 30 days in advance.</p>'''),
+        ("liability", "Liability", '''
+<p>We make the game with care, but we can't promise that it will run without interruption or errors on every device. To the extent the law allows, we are not liable for indirect losses from using the game. Nothing here limits our liability for harm caused intentionally or by gross negligence, or the rights you have as a consumer that cannot be waived.</p>'''),
+        ("law", "Governing law and disputes", '''
+<p>These terms are governed by Turkish law. If you are a consumer in another country, that country's mandatory consumer protection rules also apply. If there is a problem, write to us first; we can sort most things out together. Consumers in Türkiye can apply to the consumer arbitration committee (tüketici hakem heyeti) within the monetary limits of Consumer Protection Law No. 6502, and to the consumer courts above them.</p>'''),
+        ("privacy", "Privacy", f'''
+<p>What information we process and why is in the <a href="{u("mr-privacy", "en")}">Monarch Rush privacy policy</a>.</p>'''),
+        ("changes", "Changes to these terms", f'''
+<p>If we change these terms, we publish the new version on this page with its new date; changes apply to use after the date they are published. Questions: {mailto()}.</p>'''),
+    ],
+}
+
+MR_TERMS_INTRO = {
+    "tr": "<p>Bu koşullar, Symbol Interactive'in oyunu Monarch Rush'ı oynarken seninle aramızdaki kuralları anlatır. Oyunu indirerek ya da oynayarak bu koşulları kabul etmiş olursun. Kısa ve anlaşılır tutmaya çalıştık; bir sorun olursa önce bize yaz.</p>",
+    "en": "<p>These terms set out the rules between you and us when you play Symbol Interactive's game Monarch Rush. By downloading or playing the game you accept them. We've tried to keep them short and clear; if there's a problem, write to us first.</p>",
+}
+
+MR_L = {"tr": {"privacy": "Monarch Rush gizlilik politikası", "terms": "Monarch Rush kullanım koşulları", "applies": "Monarch Rush'ın iOS ve Android sürümleri için geçerlidir.",
+               "privacy_desc": "Monarch Rush'ın gizlilik politikası (KVKK aydınlatma metni ve GDPR bilgilendirmesi).",
+               "terms_desc": "Monarch Rush'ın kullanım koşulları: oyun içi öğeler, satın almalar, iadeler."},
+        "en": {"privacy": "Monarch Rush privacy policy", "terms": "Monarch Rush terms of use", "applies": "Applies to Monarch Rush on iOS and Android.",
+               "privacy_desc": "Privacy policy of Monarch Rush (KVKK notice and GDPR information).",
+               "terms_desc": "Terms of use of Monarch Rush: virtual items, purchases, refunds."}}
+
 # Launch day: set "live" to True, run build.py, push. /starjars and the demo's end screen (via /demo/stores.js) then show the store links.
 # The demo itself (demo/starjars.html) is built by ~/.cache/star-jars-tools/ads/playable2/build_web.py and only reads this.
 STORES = {"live": False, "ios": "https://apps.apple.com/app/id6830266206", "android": "https://play.google.com/store/apps/details?id=com.symbolinteractive.starjars"}
@@ -1572,6 +1935,11 @@ for lang in ("tr", "en"):
     page(lang, "delete", l["delete"] + tag, {"tr": "Star Jars Sort Deluxe hesabını ve bulut kaydını silme: adımlar, silinen ve kalan veriler, süreler.",
                                              "en": "Delete your Star Jars Sort Deluxe account and cloud save: steps, what is deleted and kept, and how long it takes."}[lang],
          doc(lang, {"tr": "Hesap silme", "en": "Deleting your account"}[lang], [l["game"], f'{l["updated"]}: {UPDATED[lang]}'], DELETE_INTRO[lang], DELETE[lang]))
+    m = MR_L[lang]
+    page(lang, "mr-privacy", m["privacy"] + tag, m["privacy_desc"],
+         doc(lang, m["privacy"], [f'{l["updated"]}: {MR_UPDATED[lang]}', m["applies"]], "", MR_PRIVACY[lang], summary=MR_PRIVACY_SUMMARY[lang]))
+    page(lang, "mr-terms", m["terms"] + tag, m["terms_desc"],
+         doc(lang, m["terms"], [f'{l["updated"]}: {MR_UPDATED[lang]}', m["applies"]], MR_TERMS_INTRO[lang], MR_TERMS[lang]))
     starjars_page(lang)
     page(lang, "news", NEWS[lang]["title"] + " · Star Jars", NEWS[lang]["desc"], news_body(lang), plain=True, og=f"/img/og-starjars-{lang}.jpg")
     page(lang, "guide", GUIDE[lang]["seo"], GUIDE[lang]["desc"], guide_body(lang), plain=True, og=f"/img/og-starjars-{lang}.jpg")
@@ -1665,7 +2033,8 @@ write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 # Guards: no review notes, every page has its twin, and the two hand-kept files are untouched by this script.
-pages = [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("gokyuzu/*.html"), *ROOT.glob("en/sky/*.html")]
+pages = [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("gokyuzu/*.html"), *ROOT.glob("en/sky/*.html"),
+         *ROOT.glob("monarch-rush/*/index.html"), *ROOT.glob("en/monarch-rush/*/index.html")]
 assert not any("REVIEW" in p.read_text(encoding="utf-8") for p in pages), "a REVIEW note is left in a page"
 for key, paths in PAGES.items():
     for lang, path in paths.items():

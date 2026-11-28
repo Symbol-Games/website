@@ -64,7 +64,9 @@ for p in ("CNAME", "app-ads.txt"):  # hand-kept files
     if (ROOT / p).read_text(encoding="utf-8") != git("show", f"{BASE}:{p}"):
         errors.append(f"hand-kept file changed: {p}")
 
-pages = [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("gokyuzu/*.html"), *ROOT.glob("en/sky/*.html")]
+pages = [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("gokyuzu/*.html"), *ROOT.glob("en/sky/*.html"),
+         *ROOT.glob("monarch-rush/*/index.html"), *ROOT.glob("en/monarch-rush/*/index.html")]  # Monarch Rush's legal pair (2026-11-28)
+PRIVACY_PAGES = ("gizlilik.html", "en/privacy.html", "monarch-rush/gizlilik/index.html", "en/monarch-rush/privacy/index.html")
 css = (ROOT / "site.css").read_text(encoding="utf-8")
 sources = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8")) for p in pages] + [("site.css", css), ("site.js", (ROOT / "site.js").read_text(encoding="utf-8"))]
 for name, text in sources:
@@ -90,7 +92,7 @@ for name, text in sources:
         errors.append(f"loads from another host in {name}: {x}")
     if re.search(r"[cs]\.tezgelen@|symbolinteractive@gmail", text):  # personal mailboxes and the old address stay off the site
         errors.append(f"a private or old address appears in {name}")
-    if "Tezgelen" in text and name not in ("gizlilik.html", "en/privacy.html"):  # the user is named only where the law requires it
+    if "Tezgelen" in text and name not in PRIVACY_PAGES:  # the user is named only where the law requires it: the privacy policies
         errors.append(f"the owner's name appears in {name}")
     if name not in LEGAL and name.endswith(".html"):
         visible = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", " ", text, flags=re.S)))
