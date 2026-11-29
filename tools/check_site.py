@@ -65,8 +65,10 @@ for p in ("CNAME", "app-ads.txt"):  # hand-kept files
         errors.append(f"hand-kept file changed: {p}")
 
 pages = [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("gokyuzu/*.html"), *ROOT.glob("en/sky/*.html"),
-         *ROOT.glob("monarch-rush/*/index.html"), *ROOT.glob("en/monarch-rush/*/index.html")]  # Monarch Rush's legal pair (2026-11-28)
-PRIVACY_PAGES = ("gizlilik.html", "en/privacy.html", "monarch-rush/gizlilik/index.html", "en/monarch-rush/privacy/index.html")
+         *ROOT.glob("monarch-rush/*/index.html"), *ROOT.glob("en/monarch-rush/*/index.html"),  # Monarch Rush's legal pair (2026-11-28)
+         *ROOT.glob("snake-hunters/*/index.html"), *ROOT.glob("en/snake-hunters/*/index.html")]  # Snake Hunters' policy (2026-11-29)
+PRIVACY_PAGES = ("gizlilik.html", "en/privacy.html", "monarch-rush/gizlilik/index.html", "en/monarch-rush/privacy/index.html",
+                 "snake-hunters/gizlilik/index.html", "en/snake-hunters/privacy/index.html")
 css = (ROOT / "site.css").read_text(encoding="utf-8")
 sources = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8")) for p in pages] + [("site.css", css), ("site.js", (ROOT / "site.js").read_text(encoding="utf-8"))]
 for name, text in sources:

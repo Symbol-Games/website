@@ -20,7 +20,7 @@ MAIL = "support@symbolinteractive.com.tr"
 PRESS_MAIL = "press@symbolinteractive.com.tr"
 PRIVACY_MAIL = "privacy@symbolinteractive.com.tr"  # privacy policy and account deletion
 CONTROLLER = "Cem Tezgelen"  # The law needs it in the privacy policy (KVKK Art. 10, GDPR Art. 13) and nowhere else: the user is not to be named on the site (2026-11-05). That page stays out of search.
-NOINDEX = {"privacy", "mr-privacy", "mr-terms"}  # Monarch Rush's pair too: the privacy page names the controller, and the game is not announced yet
+NOINDEX = {"privacy", "mr-privacy", "mr-terms", "sh-privacy"}  # Monarch Rush's pair and Snake Hunters' policy too: the privacy pages name the controller, and the games are not announced yet
 UPDATED = {"tr": "19 Kasım 2026", "en": "19 November 2026"}  # privacy policy, terms and deletion pages
 # What the guides show comes from the game itself: tools/export_game.py writes this file.
 GAMEDATA = json.loads((ROOT / "data" / "game.json").read_text(encoding="utf-8"))
@@ -45,6 +45,8 @@ PAGES = {
     # otherwise unannounced, so they stay out of search and the sitemap (NOINDEX) and nothing links to them.
     "mr-privacy": {"tr": "monarch-rush/gizlilik/index.html", "en": "en/monarch-rush/privacy/index.html"},
     "mr-terms": {"tr": "monarch-rush/kosullar/index.html", "en": "en/monarch-rush/terms/index.html"},
+    # Snake Hunters' policy, at the address the game links (HomeUi.PrivacyUrl); allowed by the owner 2026-11-29, kept like Monarch Rush's.
+    "sh-privacy": {"tr": "snake-hunters/gizlilik/index.html", "en": "en/snake-hunters/privacy/index.html"},
     "news": {"tr": "yenilikler.html", "en": "en/news.html"},
     "guide": {"tr": "rehber.html", "en": "en/guide.html"},
     "makingof": {"tr": "yapim-hikayesi.html", "en": "en/making-of.html"},
@@ -1514,6 +1516,261 @@ MR_L = {"tr": {"privacy": "Monarch Rush gizlilik politikası", "terms": "Monarch
                "privacy_desc": "Privacy policy of Monarch Rush (KVKK notice and GDPR information).",
                "terms_desc": "Terms of use of Monarch Rush: virtual items, purchases, refunds."}}
 
+# ---------------------------------------------------------------- Snake Hunters: privacy policy
+# Written 2026-11-29 against the game's main (3f966ef) and studio-core v0.24.0: com.symbolgames.privacy's PrivacyRules/ConsentPlan (who is
+# asked what, where), analytics' ConsentDefaults (Firebase off until IDataCollection allows), GameEvents (the events and their fields),
+# EconomyConfig (Remote Config keys), Notify/Reminders (local only), LevelPlay's three adapters, rewarded placements only (no interstitial
+# is shown anywhere; interstitial_every_runs is 0). The game links /snake-hunters/gizlilik (HomeUi.PrivacyUrl); the owner asked for the page
+# on 2026-11-29 ("gizlilik ekle"). Unannounced like Monarch Rush: noindex, out of the sitemap, nothing links to it. The English is
+# ask.py's (Sonnet, checked), its Settings labels are the game's English to come. When the game adds an account, a cloud save, an
+# interstitial or a new SDK, this page changes first.
+
+SH_UPDATED = {"tr": "29 Kasım 2026", "en": "29 November 2026"}
+
+SH_PRIVACY_SUMMARY_TR = ("Kısaca", [
+    "Oynamak için adını, e-postanı ya da telefon numaranı istemeyiz. Oyunda hesap yoktur; ilerlemen yalnızca telefonunda saklanır.",
+    "Sıralama tablosu, sohbet ya da birlikte oyun yoktur: oyundaki hiçbir bilgin başka oyunculara gösterilmez.",
+    "Türkiye'de, Avrupa Ekonomik Alanı'nda, Birleşik Krallık'ta ve İsviçre'de analitik ve kişiselleştirilmiş reklam yalnızca izin verirsen çalışır.",
+    "İzin yaşının altındaysan (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, örneğin Birleşik Krallık'ta 13, Fransa'da 15, Almanya'da 16; diğer ülkelerde 16) izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır.",
+    "Satın almaları Apple ve Google yönetir; kart bilgilerini hiç görmeyiz. Bilgilerini para karşılığında satmayız."])
+
+SH_PRIVACY_TR = [
+    ("kapsam", "Bu politika neyi kapsar", f'''
+<p>Bu politika, Symbol Interactive'in mobil oyunu <strong>Snake Hunters</strong>'ı (oyunun içindeki adıyla Yılan Avcıları) iOS ve Android'de, test sürümleri dahil, kapsar: hangi bilgileri neden işlediğimizi, kimlerin aldığını, ne kadar saklandığını ve haklarını anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki aydınlatma metnimiz ve Avrupa'daki oyuncular için GDPR'ın istediği bilgilendirme budur.</p>
+<p>Star Jars Sort Deluxe'ün kendi <a href="{u("privacy", "tr")}">gizlilik politikası</a> vardır. Bu sitenin (symbolinteractive.com.tr) kendisi için o sayfadaki <a href="{u("privacy", "tr")}#site">"Bu site" bölümü</a> geçerlidir.</p>'''),
+    ("sorumlu", "Veri sorumlusu ve iletişim", f'''
+<p>Veri sorumlusu <strong>{CONTROLLER}</strong>'dir: Symbol Interactive adıyla oyun geliştiren bireysel geliştirici, Aydın, Türkiye.</p>
+<p>Her soru ve istek için: {mailto(to=PRIVACY_MAIL)}. Yazılı başvuru yapmak istersen posta adresimizi e-postayla isteyebilirsin.</p>'''),
+    ("bilgiler", "Hangi bilgileri, neden işliyoruz", '''
+<p>Bilgiler oyun çalışırken, oyunun ve içindeki hizmet sağlayıcı kütüphanelerinin (SDK) yardımıyla otomatik olarak toplanır; bize e-posta yazarsan e-postayla. Hangi bilginin hangi ülkede hangi izinle işlendiği <a href="#hukuki-sebepler">hukuki sebepler</a> ve <a href="#izinler">izinler</a> bölümlerinde.</p>
+<h3>Telefonundaki kayıt</h3>
+<p>İlerlemen (açtığın bölümler ve yıldızların, avcıların ve seviyeleri, çantandaki eşyalar, altının, elmasların ve enerjin, görevlerin, başarımların ve giriş takvimin), ayarların ve izin tercihlerin telefonunda saklanır. Oyunda hesap ve bulut kaydı yoktur: oyun bu kaydı bize ya da bir sunucuya göndermez. Oyunu telefonundan kaldırırsan bu kayıt da silinir.</p>
+<p>Teklifleri ve ödüllü reklam önerilerini sıralamak için oyun, telefonunda oyunu kaç gündür oynadığını, satın alma düzeyini (hiç, az, orta ya da çok), reklam izleme alışkanlığını ve her bölümdeki deneme ve art arda kayıp sayını da tutar. Bunlar fiyatları ve mağazadaki ürünleri değiştirmez; art arda birkaç kez kaybedersen yalnızca sonraki denemenin ilk dalgaları biraz kolaylaşır. Bu bilgiler telefondan çıkmaz; yalnızca satın alma düzeyinin adı, analitik açıksa, bölüm olaylarına eklenir.</p>
+<h3>Yaş sorusu</h3>
+<p>Oyun doğum yılını gerektiği ilk anda sorar: ilk reklamdan önce; Türkiye'de, AEA'da, Birleşik Krallık'ta ve İsviçre'de analitik sorusundan önce; ya da Ayarlar'da bir gizlilik ayarını açmak istediğinde. "Söylemek istemiyorum" da diyebilirsin. Telefonunda yalnızca yaş grubun saklanır: 13'ten küçük, izin yaşından küçük ya da daha büyük (izin yaşı Türkiye'de 18, AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, diğer ülkelerde 16). Doğum yılın saklanmaz ve hiçbir yere gönderilmez; yaş grubun da bize gelmez. Reklam ortaklarına yalnızca, reklamları buna göre seçmeleri için bir işaret gider (<a href="#cocuklar">çocuklar ve gençler</a>).</p>
+<h3>Hatırlatmalar</h3>
+<p>Oyun, enerjin yeniden dolduğunda ve giriş takviminin ertesi günkü ödülü hazır olduğunda seni uyarmak için telefonunda yerel hatırlatmalar planlar. Bildirim iznini ilk koşundan sonra bir kez sorar, açılışta sormaz. Hatırlatmaları telefonunun kendisi planlar ve gösterir; bunun için hiçbir bilgi telefondan çıkmaz. Telefonunun bildirim ayarlarından istediğin an kapatabilirsin.</p>
+<h3>Satın almalar</h3>
+<p>Oyunda bazı öğeleri (örneğin elmas, enerji paketleri ve avcılar) gerçek parayla satın alabilirsin. Ödemeyi App Store ya da Google Play alır; kart bilgilerini hiç görmeyiz. Mağazadan yalnızca satın alma makbuzunu (hangi ürün, işlem numarası, zaman) alırız; öğeyi vermek için makbuzu telefonunda doğrularız. Analitik açıksa hangi ürünü aldığın Firebase Analytics'e de gider.</p>
+<h3>Reklamlar</h3>
+<p>Oyun, Unity LevelPlay aracılığıyla ironSource Ads, Unity Ads ve Google AdMob reklamları gösterir. Şu an yalnızca ödüllü reklamlar vardır: enerji, ikinci şans, koşu sonunda altını ikiye katlamak, kartları yenilemek, günlük sandık ya da giriş takviminin ödülünü ikiye katlamak gibi bir ödül için izlemeyi kendin seçtiğin reklamlar. Geçiş reklamı ve banner reklam yoktur; geçiş reklamını açarsak bu politikayı önceden güncelleriz.</p>
+<p>Bu servisler reklamları seçmek, göstermek, saymak ve dolandırıcılığı önlemek için IP adresini ve ona dayanan yaklaşık konumunu, cihaz bilgilerini (model, işletim sistemi, dil gibi), reklamlarla etkileşimini ve izin verdiysen reklam kimliğini (Android'de reklam kimliği; iOS'ta IDFA, yalnızca uygulama takibine izin verirsen) işler. Bunun için reklamlar telefonunda biraz bilgi saklar ve okur; örneğin aynı reklamın art arda gösterilmemesi ve sahte gösterimlerin ayıklanması için. Reklamlar kişiselleştirilmese de bu böyledir. Kişiselleştirilmiş reklamda reklam ortakları, ilgi alanlarını tahmin etmek için bu bilgileri başka uygulama ve sitelerden gelen bilgilerle birleştirebilir; kişiselleştirilmiş reklam olmadan reklamlar ilgi alanlarına göre seçilmez. Analitik açıksa reklam gösterimlerini ve gelirini (reklam ağı, reklam türü, reklamın gösterildiği yer, tutar) Firebase Analytics'te ölçeriz.</p>
+<h3>Analitik</h3>
+<p>Oyunu geliştirmek ve zorluğunu dengelemek için Google Firebase Analytics kullanırız. Analytics; oyundaki etkileşimlerini (koşuların başlaması, bitmesi ve kaybedilmesi; hangi bölümde, kaçıncı dalgada ve kaçıncı denemede olduğun ve satın alma düzeyin; seçilen kartlar, açılan sandıklar, başarımlar, enerjinin bitmesi, izlenen reklamlar ve satın almalar), cihaz ve uygulama bilgilerini (model, işletim sistemi, uygulama sürümü, dil), oyunun bu telefondaki kopyasına özgü bir kimliği ve IP adresinden çıkarılan yaklaşık konumu (ülke ve şehir düzeyinde) işler. Analytics reklam kimliğini toplamaz. Türkiye'de, Avrupa Ekonomik Alanı'nda (AEA), Birleşik Krallık'ta ve İsviçre'de Analytics yalnızca izin verirsen çalışır; diğer ülkelerde yaşını söyleyip izin yaşının üstünde olduğun anlaşıldıktan sonra çalışır. İzin yaşının altındaysan ya da yaşını söylemediysen hiçbir ülkede çalışmaz. Kapalıyken hiç veri toplamaz.</p>
+<h3>Çökme raporları</h3>
+<p>Hataları bulup düzeltmek için Firebase Crashlytics kullanırız. Oyun çöktüğünde ya da bir hata kaydettiğinde Crashlytics; hata kaydını, teşhis bilgilerini (cihaz modeli, işletim sistemi ve uygulama sürümü, bellek durumu, zaman) ve rastgele bir kurulum kimliğini alır. AEA'da, Birleşik Krallık'ta ve İsviçre'de çökme raporları yalnızca izin verirsen gönderilir.</p>
+<h3>Uzaktan ayarlar</h3>
+<p>Firebase Remote Config ile oyunun bazı ayarlarını (örneğin enerji ve ödül miktarlarını, reklam sınırlarını ve analitik sorusunun hangi koşudan sonra çıkacağını) güncelleme yayınlamadan değiştiririz. Ayarlar herkes için aynıdır, kişiye göre seçilmez. Bunun için Firebase, oyunun bu kurulumuna özgü bir kimlik (Firebase kurulum kimliği) kullanır.</p>
+<h3>İzin tercihlerin</h3>
+<p>Verdiğin ya da vermediğin izinler telefonunda saklanır; böylece her açılışta yeniden sorulmaz ve reklam ortaklarına iletilebilir.</p>
+<h3>Destek yazışmaları</h3>
+<p>Bize e-posta yazarsan, adresini ve mesajını yalnızca cevap vermek ve isteğini yerine getirmek için kullanırız.</p>'''),
+    ("hukuki-sebepler", "Hangi hukuki sebeple", table("Her amacın hukuki sebebi", ["Amaç", "KVKK", "GDPR (AEA, Birleşik Krallık, İsviçre)"], [
+        ("Satın almalar", "Sözleşmenin kurulması ve ifası (m. 5/2-c)", "Sözleşme (m. 6/1-b)"),
+        ("Destek yazışmaları ve hak başvuruları", "Sözleşmenin ifası; hukuki yükümlülük (m. 5/2-c, ç)", "Sözleşme; hukuki yükümlülük (m. 6/1-b, c)"),
+        ("Analitik", "Açık rıza (m. 5/1)", "Rıza (m. 6/1-a)"),
+        ("Kişiselleştirilmiş reklam", "Açık rıza (m. 5/1)", "Rıza (m. 6/1-a), Google'ın rıza mesajıyla"),
+        ("Reklamların gösterilmesi, sayılması, dolandırıcılığın önlenmesi", "Meşru menfaat (m. 5/2-f)", "Meşru menfaat (m. 6/1-f); telefona bilgi yazılması ve okunması rıza mesajındaki seçimine göre"),
+        ("Çökme raporları", "Meşru menfaat (m. 5/2-f)", "Rıza (m. 6/1-a)"),
+        ("Uzaktan ayarlar", "Meşru menfaat (m. 5/2-f)", "Meşru menfaat (m. 6/1-f)"),
+        ("Yetkili makamların yasal talepleri", "Kanunlarda öngörülme; hukuki yükümlülük (m. 5/2-a, ç)", "Hukuki yükümlülük (m. 6/1-c)"),
+    ]) + '''
+<p>Meşru menfaatimiz, oyunu çalışır, güvenli, dengeli ve ücretsiz tutmaktır. Bu işlemeye itiraz edebilirsin.</p>
+<p><strong>Diğer ülkelerde</strong> analitik ve çökme raporları meşru menfaatimize dayanır; kişiselleştirilmiş reklam, telefonunun ayarlarına (iOS'ta takip izni, Android'de reklam kimliği) ve ülkenin yasasının tanıdığı vazgeçme haklarına göre çalışır. Analitiği Ayarlar → Oyun verileri'nden kapatabilirsin.</p>
+<p><strong>Zorunlu olan ve olmayan.</strong> Oyunu oynamak için hiçbir izin vermen gerekmez. Analitik, izin sorulan yerlerde çökme raporları, kişiselleştirilmiş reklam ve bildirimler isteğe bağlıdır; reddetmen oyunu oynamanı engellemez.</p>
+<p><strong>Otomatik kararlar.</strong> Hakkında hukuki ya da benzer önemde sonuç doğuran, yalnızca otomatik işlemeye dayanan bir karar vermeyiz. Telefonunda tutulan oyuncu bilgileri (<a href="#bilgiler">yukarıda</a>) yalnızca tekliflerin ve reklam önerilerinin sırasını etkiler. Kişiselleştirilmiş reklama izin verdiysen reklam ortakları ilgi alanlarını tahmin etmek için profil oluşturur.</p>'''),
+    ("izinler", "İzinleri nerede ve nasıl soruyoruz", '''
+<ul>
+<li><strong>Türkiye:</strong> oyun kendi izin pencerelerinde, her birini gerektiği ilk anda sorar, açılışta sormaz: analitiği ilk koşularından birinin sonunda, kişiselleştirilmiş reklamı ilk reklamdan önce. Bunlar ayrı sorulardır ve "Evet" ile "Hayır" aynı büyüklüktedir; izin vermezsen ikisi de kapalı kalır.</li>
+<li><strong>AEA, Birleşik Krallık ve İsviçre:</strong> oyunun penceresi analitiği ve çökme raporlarını ilk koşularından birinin sonunda ayrı ayrı sorar. İlk reklamdan önce oyunun kısa bir penceresi, ardından Google'ın rıza mesajı gelir; reklam ortaklarını ve reklam kişiselleştirmesini bu mesaj sorar. Reklamlar yalnız orada kabul edersen kişiselleştirilir. Google'ın mesajı gösterilemezse ya da kabul etmezsen reklamlar kişiselleştirilmez; ödül için reklam izlemeye yine devam edebilirsin. Oyunun kısa penceresinde "Şimdi değil" dersen o reklam gösterilmez ve pencere bir sonraki reklamda yeniden gelir.</li>
+<li><strong>ABD'nin gizlilik yasası olan eyaletleri:</strong> Google'ın eyalet mesajıyla ya da oyunun Ayarlar'ındaki "Verimi satma, paylaşma" anahtarıyla, bilgilerinin kişiselleştirilmiş reklam için kullanılmasını (yasanın deyişiyle "satılmasını" ya da "paylaşılmasını") reddedebilirsin.</li>
+<li><strong>iOS:</strong> reklam kimliği (IDFA) yalnızca Apple'ın uygulama takibi sorusuna izin verirsen kullanılır. Bu soru, oyunun tek düğmeli kısa bir açıklamasından sonra ve yalnızca reklamların kişiselleştirilebildiği durumda gelir; yaşın küçükse hiç sorulmaz.</li>
+<li><strong>İzin yaşının altındakiler</strong> (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkeye göre 13–16; diğer ülkelerde 16): izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır.</li>
+</ul>
+<p>Seçimini istediğin an Ayarlar'dan değiştirebilirsin. <strong>Oyun verileri</strong> anahtarı her ülkede analitiği açar ve kapatır; Türkiye'de <strong>Kişiye özel reklam</strong>, AEA'da, Birleşik Krallık'ta ve İsviçre'de <strong>Çökme raporları</strong>, ABD'de <strong>Verimi satma, paylaşma</strong> anahtarı da vardır. Google'ın mesajı yeniden açılabildiğinde <strong>Reklam gizlilik seçenekleri</strong> düğmesi çıkar; <strong>Gizlilik</strong> düğmesi bu politikayı açar. Yaşını henüz söylemediysen bir ayarı açmadan önce doğum yılın sorulur; izin yaşının altındaysan bu ayarlar açılmaz. Her ülkede telefonunun ayarlarını da kullanabilirsin: iOS'ta Ayarlar → Gizlilik ve Güvenlik → Takip'ten oyunun takip iznini kapatabilir, Android'de telefon ayarlarının reklamlar bölümünden reklam kimliğini silebilir ya da sıfırlayabilirsin. İznini geri alman, o ana kadar yapılan işlemeyi etkilemez.</p>'''),
+    ("alicilar", "Kimler alır", '''
+<p>Bilgilerini kimseye para karşılığında satmayız. Yukarıdaki işler için bilgiler şu şirketlere gider:</p>
+<ul>
+<li><strong>Google</strong> (Google LLC ve bağlı şirketleri). Firebase Crashlytics, Remote Config ve Analytics'te Google, bilgileri bizim adımıza ve talimatımızla işleyen <strong>veri işleyendir</strong>. AdMob'da ve Google Play'de Google, bilgileri kendi amaçları için de kullanan ayrı bir <strong>veri sorumlusudur</strong>. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>, <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik</a>, <a href="https://policies.google.com/technologies/partner-sites">Google'ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullandığı</a>.</li>
+<li><strong>Unity</strong> (Unity Technologies ve bağlı şirketleri; ironSource bir Unity şirketidir): reklamlar için LevelPlay, Unity Ads ve ironSource Ads. Unity, reklam verilerinin ayrı bir veri sorumlusudur. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity'nin oyuncu ve uygulama kullanıcısı gizlilik politikası</a>.</li>
+<li><strong>Apple</strong> (Apple Inc. ve bağlı şirketleri): App Store ve satın almalar; Apple ayrı bir veri sorumlusudur. <a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a>.</li>
+<li><strong>Yöncü Bilişim Çözümleri</strong> (Türkiye): bize yazdığın e-postaları barındıran posta hizmeti. Bizim adımıza işleyen <strong>veri işleyendir</strong>.</li>
+</ul>
+<p><strong>Diğer oyuncular.</strong> Oyunda sıralama tablosu, sohbet ya da birlikte oyun yoktur; bilgilerin başka oyunculara gösterilmez.</p>
+<p>Bir yasa ya da yetkili bir makamın kararı gerektirirse bilgileri yetkili kurum ve kuruluşlarla da paylaşırız.</p>'''),
+    ("yurt-disi", "Yurt dışına aktarım", '''
+<p>Bilgilerin Türkiye dışında işlenir: analitik, çökme raporları, uzaktan ayarlar ve reklam verileri Google'ın ve Unity'nin başta Amerika Birleşik Devletleri olmak üzere çeşitli ülkelerdeki sunucularında. Bu aktarımlar yukarıda yazılan amaçlarla ve yalnızca yukarıdaki şirketlere yapılır. Türkiye'den yurt dışına aktarım KVKK'nın 9. maddesine tabidir.</p>
+<p>AEA'daki, Birleşik Krallık'taki ve İsviçre'deki oyuncular için ABD'ye aktarımlar, alıcı sertifikalıysa (Google gibi) AB-ABD Veri Gizliliği Çerçevesi'ne ve onun Birleşik Krallık ve İsviçre uzantılarına, değilse (Unity gibi) Avrupa Komisyonu'nun standart sözleşme hükümlerine dayanır. Bu güvencelerin bir kopyasını bize yazarak isteyebilirsin.</p>'''),
+    ("saklama", "Ne kadar saklıyoruz", '''
+<ul>
+<li><strong>Telefonundaki kayıt, yaş grubun ve izin tercihlerin:</strong> telefonunda, oyunu kaldırana kadar.</li>
+<li><strong>Analitik:</strong> olay verileri en geç 14 ay sonra silinir. Bunlardan üretilen, kimseyi tanıtmayan toplu sayılar (örneğin günlük oyuncu sayısı) daha uzun kalabilir.</li>
+<li><strong>Çökme raporları:</strong> 90 gün.</li>
+<li><strong>Firebase kurulum kimliği:</strong> 270 gün kullanılmazsa Firebase tarafından silinir.</li>
+<li><strong>Reklam ortakları:</strong> kendi politikalarındaki sürelerle (bağlantılar yukarıda).</li>
+<li><strong>Satın almalar:</strong> aldığın öğeler telefonundaki kaydın parçası olarak saklanır. Apple ve Google kendi satın alma kayıtlarını kendi politikalarına göre tutar.</li>
+<li><strong>Destek yazışmaları:</strong> iş bittikten sonra en geç bir yıl içinde silinir.</li>
+</ul>
+<p>Süre dolunca bilgiler silinir ya da kimseyi tanıtmayacak biçimde anonim hâle getirilir.</p>'''),
+    ("haklar", "Hakların", f'''
+<p>KVKK'nın 11. maddesine göre şu hakların var: kişisel verilerinin işlenip işlenmediğini öğrenme; işlendiyse bilgi isteme; işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme; yurt içinde ya da yurt dışında kimlere aktarıldığını bilme; eksik ya da yanlışsa düzeltilmesini isteme; kanundaki şartlar varsa silinmesini ya da yok edilmesini isteme; düzeltme ve silme işlemlerinin bilgilerin aktarıldığı kişilere bildirilmesini isteme; yalnızca otomatik sistemlerle yapılan bir analizin aleyhine bir sonuç doğurmasına itiraz etme ve kanuna aykırı işleme yüzünden zarara uğradıysan zararının giderilmesini isteme.</p>
+<p>AEA'da, Birleşik Krallık'ta ya da İsviçre'deysen GDPR ve benzeri yasalara göre bilgilerine erişme, düzeltilmesini ya da silinmesini isteme, işlemenin kısıtlanmasını isteme, bilgilerini taşınabilir bir biçimde alma, meşru menfaate dayanan işlemeye itiraz etme ve verdiğin rızayı istediğin an geri alma hakların da var. Yaşadığın ülkenin yasası sana başka haklar da tanıyorsa (örneğin Brezilya'da LGPD), onları da aynı yoldan kullanabilirsin.</p>
+<h3>Nasıl başvurursun</h3>
+<ul>
+<li><strong>E-postayla:</strong> {mailto(to=PRIVACY_MAIL)} adresine yaz.</li>
+<li><strong>Yazılı olarak:</strong> posta adresimizi e-postayla isteyebilirsin.</li>
+</ul>
+<p>Başvurunu en geç 30 gün içinde, ücretsiz ve yazılı olarak (e-postayla) cevaplarız. Kimliğinden emin olmamız gerekirse ek bilgi isteyebiliriz. Oyunda hesap ya da oyuncu adı olmadığı için Firebase'deki ve reklam ortaklarındaki kayıtlar adınla ya da e-postanla değil, yalnızca telefonundaki kuruluma özgü kimliklerle tutulur; bu kayıtları sana bağlayamazsak sana bunu açıklarız.</p>
+<p><strong>Şikâyet.</strong> Başvurun reddedilirse, cevabımızı yetersiz bulursan ya da süresinde cevap vermezsek, cevabı öğrendiğin tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gün içinde <a href="https://www.kvkk.gov.tr">Kişisel Verileri Koruma Kurulu</a>'na şikâyette bulunabilirsin. Avrupa'daysan yaşadığın ülkenin veri koruma otoritesine şikâyette bulunabilirsin.</p>'''),
+    ("abd", "ABD'deki oyuncular", '''
+<p>Bilgilerini para karşılığında satmayız. Ancak ABD'nin bazı eyalet yasaları (Kaliforniya'nın CCPA'sı gibi), reklam ortaklarının kişiselleştirilmiş reklam için tanımlayıcıları almasını "satış" ya da "paylaşım" sayar. Bu yasal anlamda, kişiselleştirilmiş reklam için Unity'ye ve Google'a şu kategorilerdeki bilgileri "satmış" ya da "paylaşmış" sayılabiliriz: tanımlayıcılar (reklam kimliği, IP adresi), uygulama içi etkinlik (reklamlarla etkileşim) ve yaklaşık konum. Bunu oyunun Ayarlar'ındaki "Verimi satma, paylaşma" anahtarından, Google'ın mesajından ya da telefonunun reklam ayarlarından reddedebilirsin.</p>
+<p>Topladığımız bilgi kategorileri, kaynakları (sen ve telefonun), amaçları ve saklama süreleri yukarıdaki bölümlerde. Hassas kişisel bilgi toplamayız. 16 yaşından küçüklerin bilgilerini bilerek satmaz ya da paylaşmayız.</p>
+<p>Eyaletinin yasası sana hangi bilgileri topladığımızı öğrenme, düzeltilmesini ya da silinmesini isteme, satışı ve paylaşımı reddetme ve reddedilen bir talebe itiraz etme hakları verebilir. Bunun için bize e-postayla yazman yeterli. Bu haklarını kullandığın için sana farklı davranmayız.</p>'''),
+    ("silme", "Verilerini silmek", f'''
+<p><strong>Telefonundaki kayıt.</strong> Oyunda hesap olmadığı için silinecek bir hesap da yoktur. Oyunu telefonundan kaldırırsan ilerlemen, ayarların, yaş grubun, izin tercihlerin ve planlanmış hatırlatmalar silinir.</p>
+<p><strong>Kalanlar.</strong> Firebase Analytics ve Crashlytics kayıtları adına değil, oyunun telefondaki kopyasına özgü kimliklere bağlıdır ve yukarıdaki sürelerle kendiliğinden silinir. Reklam ortakları reklam için işledikleri bilgileri kendi politikalarına göre saklar ve siler; telefonunun ayarlarından reklam kimliğini silebilir ya da sıfırlayabilirsin. Apple ve Google satın alma kayıtlarını kendi politikalarına göre tutar. Bir sorun ya da istek için {mailto("Snake Hunters veri silme", PRIVACY_MAIL)} adresine yazabilirsin; yazışmamız iş bittikten sonra en geç bir yıl içinde silinir.</p>'''),
+    ("cocuklar", "Çocuklar ve gençler", f'''
+<p>Snake Hunters 13 yaş ve üzeri içindir; 13 yaşından küçük çocuklara yönelik değildir. Oyun doğum yılını gerektiği ilk anda (ilk reklamdan, analitik sorusundan ya da bir gizlilik ayarını açmadan önce) sorar ve buna göre davranır; "Söylemek istemiyorum" diyen küçük sayılır:</p>
+<ul>
+<li><strong>İzin yaşının altındaysan (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, örneğin Birleşik Krallık'ta 13, Fransa'da 15, Almanya'da 16; diğer ülkelerde 16):</strong> izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır, iOS'ta takip sorusu gösterilmez. AEA'da, Birleşik Krallık'ta ve İsviçre'de çökme raporları da gönderilmez. Reklamlar ilgi alanlarına göre seçilmez.</li>
+<li><strong>13 yaşından küçüksen:</strong> bunlara ek olarak reklam ortaklarına seni çocuk olarak işlemeleri bildirilir.</li>
+</ul>
+<p>13 yaşından küçük bir çocuğun bilgilerinin bize ulaştığını düşünüyorsan {mailto(to=PRIVACY_MAIL)} adresine yaz; bilgileri sileriz.</p>'''),
+    ("guvenlik", "Güvenlik", '''
+<p>Analitik, çökme raporu ve reklam bilgileri telefonunla sunucular arasında şifreli bağlantıyla (HTTPS/TLS) gider. Kart bilgilerini hiç görmeyiz. Bir veri ihlali olursa yasaların istediği şekilde Kurul'a ve gerekirse sana haber veririz.</p>'''),
+    ("degisiklikler", "Değişiklikler", '''
+<p>Bu politikayı değiştirirsek güncel hâlini bu sayfada, yeni tarihiyle yayınlarız. Yeni bir amaç izin gerektiriyorsa iznini yeniden sorarız.</p>'''),
+]
+
+SH_PRIVACY_SUMMARY_EN = ("In short", [
+    "We never ask for your name, email or phone number to play. There is no account in the game; your progress is kept only on your phone.",
+    "There are no leaderboards, chat or co-op: none of your information in the game is shown to other players.",
+    "In Türkiye, the European Economic Area, the UK and Switzerland, analytics and personalised ads run only if you allow them.",
+    "If you are under the age of consent (18 in Türkiye; in the EEA and the UK your country's own, between 13 and 16, for example 13 in the UK, 15 in France, 16 in Germany; 16 elsewhere), you are not asked for consent; analytics and personalised ads stay off.",
+    "Apple and Google handle purchases; we never see your card details. We don't sell your information for money."])
+
+SH_PRIVACY_EN_1 = [
+    ("scope", "What this policy covers", f'''
+<p>This policy covers Symbol Interactive's mobile game <strong>Snake Hunters</strong> (called Yılan Avcıları inside the game) on iOS and Android, test versions included: what information it processes and why, who receives it, how long it is kept and what your rights are. It is our privacy notice under Türkiye's Personal Data Protection Law No. 6698 (KVKK) and the information the GDPR requires for players in Europe.</p>
+<p>Star Jars Sort Deluxe has its own <a href="{u("privacy", "en")}">privacy policy</a>. For this website (symbolinteractive.com.tr) itself, the <a href="{u("privacy", "en")}#site">"This website" section</a> of that page applies.</p>'''),
+    ("controller", "Data controller and contact", f'''
+<p>The data controller is <strong>{CONTROLLER}</strong>, an individual developer making games as Symbol Interactive, Aydın, Türkiye.</p>
+<p>For any question or request: {mailto(to=PRIVACY_MAIL)}. If you want to apply in writing by post, ask us for our postal address by email.</p>'''),
+    ("information", "What information we process, and why", '''
+<p>Information is collected automatically while the game runs, through the game and the service providers' libraries (SDKs) inside it; and by email if you write to us. Which information is processed where and on what basis is in <a href="#legal-bases">legal bases</a> and <a href="#consent">consent</a>.</p>
+<h3>Your save on your phone</h3>
+<p>Your progress (the chapters you've unlocked and your stars, your hunters and their levels, the items in your bag, your gold, gems and energy, your quests, achievements and login calendar), your settings and your consent choices are kept on your phone. There is no account or cloud save in the game: the game doesn't send this save to us or to any server. If you remove the game from your phone, the save is deleted too.</p>
+<p>To rank offers and rewarded-ad suggestions, the game also keeps on your phone how many days you have been playing, your spending level (none, low, medium or high), your habit of watching ads, and the number of attempts and consecutive losses in each chapter. These do not change prices or the products in the store; if you lose several times in a row, only the first waves of the next attempt become a little easier. This information does not leave your phone; only the name of your spending level is added to chapter events if analytics is on.</p>
+<h3>Age question</h3>
+<p>The game asks for your year of birth the first time it needs it: before the first ad; in Türkiye, the EEA, the UK and Switzerland, before the analytics question; or when you want to turn on a privacy setting in Settings. You can also say "Rather not say". Only your age group (under 13, under the age of consent, or older; the age of consent is 18 in Türkiye, your country's own between 13 and 16 in the EEA and the UK, and 16 elsewhere) is kept on your phone. Your year of birth is never saved or sent anywhere, and your age group doesn't reach us either. Ad partners receive only a signal, so that they choose ads accordingly (<a href="#children">children and teenagers</a>).</p>
+<h3>Reminders</h3>
+<p>The game schedules local reminders on your phone to alert you when your energy has refilled and when the next day's reward in your login calendar is ready. It asks for notification permission once, after your first run, not at launch. Your phone itself schedules and shows the reminders; no information leaves your phone for this. You can turn them off at any time in your phone's notification settings.</p>
+<h3>Purchases</h3>
+<p>You can buy some items in the game (gems, energy packs and hunters, for example) with real money. The App Store or Google Play takes the payment; we never see your card details. From the store we receive only the purchase receipt (which product, the transaction ID, the time), which we check on your phone to give you the item. If analytics is on, which product you bought also goes to Firebase Analytics.</p>
+<h3>Ads</h3>
+<p>The game shows ads from ironSource Ads, Unity Ads and Google AdMob through Unity LevelPlay. At present there are only rewarded ads: ads you choose to watch for a reward, such as energy, a second chance, doubling the gold at the end of a run, refreshing the cards, the daily chest or doubling the login calendar's reward. There are no interstitial ads and no banner ads; if we turn interstitial ads on, we will update this policy first.</p>
+<p>To choose, show and count ads and to prevent fraud, these services process your IP address and the approximate location it suggests, device information (such as model, operating system and language), how you interact with ads and, if you allow it, your advertising ID (the advertising ID on Android; the IDFA on iOS, only if you allow app tracking). For this, ads store and read a little information on your phone, for example so the same ad isn't shown again and again and fake impressions are filtered out; this happens even when ads aren't personalised. For personalised ads, ad partners may combine this with information from other apps and websites to guess your interests; without personalisation, ads are not chosen by your interests. If analytics is on, we measure ad impressions and revenue (ad network, ad format, where the ad was shown, amount) in Firebase Analytics.</p>
+<h3>Analytics</h3>
+<p>To improve the game and balance its difficulty we use Google Firebase Analytics. Analytics processes how you interact with the game (runs started, finished and lost; which chapter, which wave and which attempt you are on, and your spending level; cards picked, chests opened, achievements, energy running out, ads watched and purchases), device and app information (model, operating system, app version, language), an ID unique to the game's copy on this phone, and the approximate location derived from your IP address (country and city level). Analytics does not collect the advertising ID. In Türkiye, the European Economic Area (EEA), the UK and Switzerland, Analytics runs only if you allow it; in other countries it runs once you have given your age and it is clear that you are over the age of consent. If you are under the age of consent or haven't given your age, it doesn't run in any country. When it is off, it collects no data.</p>
+<h3>Crash reports</h3>
+<p>To find and fix bugs we use Firebase Crashlytics. When the game crashes or logs an error, Crashlytics receives the error log, diagnostic information (device model, operating system and app version, memory state, time) and a random installation ID. In the EEA, the UK and Switzerland, crash reports are sent only if you allow it.</p>
+<h3>Remote settings</h3>
+<p>With Firebase Remote Config we change some of the game's settings (for example energy and reward amounts, ad limits, and after which run the analytics question appears) without releasing an update. The settings are the same for everyone, not chosen per person. For this, Firebase uses an ID unique to this installation of the game (the Firebase installation ID).</p>
+<h3>Your consent choices</h3>
+<p>The permissions you give or refuse are stored on your phone, so that you aren't asked at every launch and so that they can be passed on to ad partners.</p>
+<h3>Support emails</h3>
+<p>If you write to us, we use your address and message only to answer you and carry out your request.</p>'''),
+]
+
+SH_PRIVACY_EN_2 = [
+    ("legal-bases", "Legal bases", table("The legal basis for each purpose", ["Purpose", "KVKK", "GDPR (EEA, UK, Switzerland)"], [
+        ("Purchases", "Entering into and performing a contract (Art. 5(2)(c))", "Contract (Art. 6(1)(b))"),
+        ("Support emails and rights requests", "Performing a contract; legal obligation (Art. 5(2)(c), (ç))", "Contract; legal obligation (Art. 6(1)(b), (c))"),
+        ("Analytics", "Explicit consent (Art. 5(1))", "Consent (Art. 6(1)(a))"),
+        ("Personalised ads", "Explicit consent (Art. 5(1))", "Consent (Art. 6(1)(a)), through Google's consent message"),
+        ("Showing and counting ads, preventing fraud", "Legitimate interests (Art. 5(2)(f))", "Legitimate interests (Art. 6(1)(f)); storing and reading information on the phone follows your choice in the consent message"),
+        ("Crash reports", "Legitimate interests (Art. 5(2)(f))", "Consent (Art. 6(1)(a))"),
+        ("Remote settings", "Legitimate interests (Art. 5(2)(f))", "Legitimate interests (Art. 6(1)(f))"),
+        ("Lawful requests from authorities", "Required by law; legal obligation (Art. 5(2)(a), (ç))", "Legal obligation (Art. 6(1)(c))"),
+    ]) + '''
+<p>Our legitimate interest is keeping the game working, safe, balanced and free to play. You can object to this processing.</p>
+<p><strong>In other countries</strong> analytics and crash reports rely on our legitimate interests; personalised ads follow your phone's settings (app tracking on iOS, the advertising ID on Android) and the opt-out rights your country's law gives you. You can turn analytics off in Settings → Game data.</p>
+<p><strong>What is required and what is not.</strong> You don't need to give any permission to play the game. Analytics, crash reports where we ask, personalised ads and notifications are optional; refusing them doesn't stop you playing.</p>
+<p><strong>Automated decisions.</strong> We make no decision based solely on automated processing that has legal or similarly significant effects on you. The player information kept on your phone (<a href="#information">above</a>) only affects the order of offers and ad suggestions. If you allow personalised ads, ad partners build a profile to guess your interests.</p>'''),
+    ("consent", "Where and how we ask for consent", '''
+<ul>
+<li><strong>Türkiye:</strong> the game asks on its own consent cards, each at the moment it's first needed, and not at launch: analytics at the end of one of your first runs, personalised ads before the first ad. They are separate questions, and "Yes" and "No" are the same size; both are off unless you allow them.</li>
+<li><strong>EEA, UK and Switzerland:</strong> the game's card asks about analytics and crash reports separately at the end of one of your first runs. Before the first ad, a short card from the game comes first, followed by Google's consent message; that message asks about ad partners and ad personalisation. Ads are personalised only if you agree there. If Google's message can't be shown, or you don't agree, ads are not personalised, and you can still watch an ad for a reward. If you say "Not now" on the game's short card, that ad is not shown and the card comes back at the next ad.</li>
+<li><strong>US states with privacy laws:</strong> through Google's state message or the "Don't sell or share my data" switch in the game's Settings, you can opt out of your information being used for personalised ads (a "sale" or "sharing" in those laws' words).</li>
+<li><strong>iOS:</strong> the advertising ID (IDFA) is used only if you allow app tracking when Apple's prompt asks. The prompt comes after a short one-button explanation from the game, and only when ads can be personalised; if you are under age, it is never shown.</li>
+<li><strong>Under the age of consent</strong> (18 in Türkiye; 13–16 by country in the EEA and the UK; 16 elsewhere): no consent is asked; analytics and personalised ads stay off.</li>
+</ul>
+<p>You can change your choice at any time in Settings. The <strong>Game data</strong> switch turns analytics on and off in every country; in Türkiye there is also <strong>Personalised ads</strong>, in the EEA, the UK and Switzerland <strong>Crash reports</strong>, and in the US the <strong>Don't sell or share my data</strong> switch. When Google's message can be reopened, an <strong>Ad privacy options</strong> button appears; the <strong>Privacy</strong> button opens this policy. If you haven't given your age yet, your year of birth is asked before you turn a setting on; if you are under the age of consent, these settings can't be turned on. Everywhere, you can also use your phone's settings: on iOS, turn off tracking for the game in Settings → Privacy &amp; Security → Tracking; on Android, delete or reset your advertising ID in the ads section of your phone's settings. Withdrawing consent does not affect processing that took place before.</p>'''),
+    ("recipients", "Who receives it", '''
+<p>We don't sell your information to anyone for money. For the purposes above, information goes to these companies:</p>
+<ul>
+<li><strong>Google</strong> (Google LLC and its affiliates). For Firebase Crashlytics, Remote Config and Analytics, Google is our <strong>processor</strong>, acting on our behalf and instructions. For AdMob and Google Play, Google is a separate <strong>controller</strong> that also uses information for its own purposes. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>, <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
+<li><strong>Unity</strong> (Unity Technologies and its affiliates; ironSource is a Unity company): LevelPlay, Unity Ads and ironSource Ads for ads. Unity is a separate controller of ad data. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>.</li>
+<li><strong>Apple</strong> (Apple Inc. and its affiliates): the App Store and purchases; Apple is a separate controller. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+<li><strong>Yöncü Bilişim Çözümleri</strong> (Türkiye): the mail service that hosts the emails you send us. It is our <strong>processor</strong>, acting on our behalf.</li>
+</ul>
+<p><strong>Other players.</strong> The game has no leaderboards, chat or co-op; your information is not shown to other players.</p>
+<p>If a law or a decision of a competent authority requires it, we also share information with the competent authorities.</p>'''),
+    ("transfers", "Transfers abroad", '''
+<p>Your information is processed outside Türkiye: analytics, crash reports, remote settings and ad data on Google's and Unity's servers, in several countries, mainly the United States. These transfers are made for the purposes above and only to the companies above. Transfers from Türkiye are subject to Article 9 of the KVKK.</p>
+<p>For players in the EEA, the UK and Switzerland, transfers to the United States rely on the EU-US Data Privacy Framework and its UK and Swiss extensions where the recipient is certified (such as Google), and otherwise on the European Commission's standard contractual clauses (such as Unity). You can ask us for a copy of these safeguards.</p>'''),
+]
+
+SH_PRIVACY_EN_3 = [
+    ("retention", "How long we keep it", '''
+<ul>
+<li><strong>Your save on your phone, your age group and your consent choices:</strong> on your phone, until you remove the game.</li>
+<li><strong>Analytics:</strong> event data is deleted after 14 months at the latest. Aggregate figures made from it that identify no one (daily player counts, for example) may be kept longer.</li>
+<li><strong>Crash reports:</strong> 90 days.</li>
+<li><strong>Firebase installation ID:</strong> deleted by Firebase after 270 days without use.</li>
+<li><strong>Ad partners:</strong> for the periods in their own policies (linked above).</li>
+<li><strong>Purchases:</strong> the items you bought are kept as part of the save on your phone. Apple and Google keep their own purchase records under their own policies.</li>
+<li><strong>Support emails:</strong> deleted within a year of the matter being closed.</li>
+</ul>
+<p>When a period ends, the information is deleted or made anonymous so that it identifies no one.</p>'''),
+    ("rights", "Your rights", f'''
+<p>Under Article 11 of the KVKK you can: learn whether your personal data is processed; if it is, ask for information about it; learn why it is processed and whether it is used for that purpose; know who receives it in Türkiye or abroad; have it corrected if it is incomplete or wrong; have it deleted or destroyed where the law's conditions are met; have corrections and deletions passed on to whoever received it; object to a result against you that comes solely from automated analysis; and claim compensation if unlawful processing has harmed you.</p>
+<p>If you are in the EEA, the UK or Switzerland, the GDPR and similar laws also give you the right to access your information, have it corrected or deleted, restrict its processing, receive it in a portable format, object to processing based on legitimate interests and withdraw your consent at any time. If the law where you live gives you other rights (for example the LGPD in Brazil), you can use them the same way.</p>
+<h3>How to apply</h3>
+<ul>
+<li><strong>By email:</strong> write to {mailto(to=PRIVACY_MAIL)}.</li>
+<li><strong>In writing:</strong> ask us for our postal address by email.</li>
+</ul>
+<p>We answer within 30 days, free of charge, in writing (by email). If we need to be sure who you are, we may ask for more information. Because the game has no account or player name, the records at Firebase and at ad partners are held not under your name or email but only under IDs unique to the installation on your phone; if we can't link those records to you, we will explain that to you.</p>
+<p><strong>Complaints.</strong> If your application is refused, you find our answer inadequate or we don't answer in time, you can complain to the <a href="https://www.kvkk.gov.tr">Personal Data Protection Board</a> in Türkiye within 30 days of learning our answer, and in any case within 60 days of your application. If you are in Europe, you can complain to the data protection authority of the country you live in.</p>'''),
+    ("us", "Players in the United States", '''
+<p>We don't sell your information for money. But some US state laws (such as California's CCPA) count ad partners receiving identifiers for personalised advertising as a "sale" or "sharing". In that legal sense, we may "sell" or "share" these categories of information with Unity and Google for personalised ads: identifiers (advertising ID, IP address), in-app activity (how you interact with ads) and approximate location. You can opt out with the "Don't sell or share my data" switch in the game's Settings, in Google's message, or in your phone's ad settings.</p>
+<p>The categories of information we collect, their sources (you and your phone), purposes and retention periods are in the sections above. We collect no sensitive personal information. We do not knowingly sell or share the information of anyone under 16.</p>
+<p>Your state's law may give you the right to know what information we collect, to have it corrected or deleted, to opt out of sale and sharing, and to appeal a refused request. Just email us. We won't treat you differently for using these rights.</p>'''),
+    ("deleting", "Deleting your data", f'''
+<p><strong>The save on your phone.</strong> The game has no account, so there is no account to delete. If you remove the game from your phone, your progress, settings, age group, consent choices and scheduled reminders are deleted.</p>
+<p><strong>What remains.</strong> Records in Firebase Analytics and Crashlytics are tied not to your name but to IDs unique to the game's copy on your phone, and they are deleted on their own after the periods above. Ad partners keep and delete what they processed for ads under their own policies; you can delete or reset your advertising ID in your phone's settings. Apple and Google keep records of your purchases under their own policies. For a problem or request you can write to {mailto("Snake Hunters data deletion", PRIVACY_MAIL)}; the emails we exchange are deleted within a year of the matter being closed.</p>'''),
+    ("children", "Children and teenagers", f'''
+<p>Snake Hunters is for ages 13 and up; it is not directed at children under 13. The game asks for your year of birth the first time it needs it (before the first ad, before the analytics question or before you turn on a privacy setting) and acts on it; "Rather not say" counts as under age:</p>
+<ul>
+<li><strong>If you are under the age of consent (18 in Türkiye; in the EEA and the UK your country's own, between 13 and 16, for example 13 in the UK, 15 in France, 16 in Germany; 16 elsewhere):</strong> no consent is asked; analytics and personalised ads stay off and the iOS tracking prompt is not shown. In the EEA, the UK and Switzerland crash reports are not sent either. Ads are not chosen by your interests.</li>
+<li><strong>Under 13:</strong> in addition, ad partners are told to treat you as a child.</li>
+</ul>
+<p>If you think a child under 13 has given us information, write to {mailto(to=PRIVACY_MAIL)} and we will delete it.</p>'''),
+    ("security", "Security", '''
+<p>Analytics, crash report and ad information travels between your phone and the servers over encrypted connections (HTTPS/TLS). We never see your card details. If a data breach happens, we notify the Board and, where needed, you, as the law requires.</p>'''),
+    ("changes", "Changes", '''
+<p>If we change this policy, we publish the new version on this page with its new date. If a new purpose needs your consent, we ask for it again.</p>'''),
+]
+
+SH_PRIVACY_SUMMARY = {"tr": SH_PRIVACY_SUMMARY_TR, "en": SH_PRIVACY_SUMMARY_EN}
+SH_PRIVACY = {"tr": SH_PRIVACY_TR, "en": SH_PRIVACY_EN_1 + SH_PRIVACY_EN_2 + SH_PRIVACY_EN_3}
+
+SH_L = {"tr": {"privacy": "Snake Hunters gizlilik politikası", "applies": "Snake Hunters'ın (Yılan Avcıları) iOS ve Android sürümleri için geçerlidir.",
+               "privacy_desc": "Snake Hunters'ın gizlilik politikası (KVKK aydınlatma metni ve GDPR bilgilendirmesi)."},
+        "en": {"privacy": "Snake Hunters privacy policy", "applies": "Applies to Snake Hunters on iOS and Android.",
+               "privacy_desc": "Privacy policy of Snake Hunters (KVKK notice and GDPR information)."}}
+
 # Launch day: set "live" to True, run build.py, push. /starjars and the demo's end screen (via /demo/stores.js) then show the store links.
 # The demo itself (demo/starjars.html) is built by ~/.cache/star-jars-tools/ads/playable2/build_web.py and only reads this.
 STORES = {"live": False, "ios": "https://apps.apple.com/app/id6830266206", "android": "https://play.google.com/store/apps/details?id=com.symbolinteractive.starjars"}
@@ -1940,6 +2197,9 @@ for lang in ("tr", "en"):
          doc(lang, m["privacy"], [f'{l["updated"]}: {MR_UPDATED[lang]}', m["applies"]], "", MR_PRIVACY[lang], summary=MR_PRIVACY_SUMMARY[lang]))
     page(lang, "mr-terms", m["terms"] + tag, m["terms_desc"],
          doc(lang, m["terms"], [f'{l["updated"]}: {MR_UPDATED[lang]}', m["applies"]], MR_TERMS_INTRO[lang], MR_TERMS[lang]))
+    sh = SH_L[lang]
+    page(lang, "sh-privacy", sh["privacy"] + tag, sh["privacy_desc"],
+         doc(lang, sh["privacy"], [f'{l["updated"]}: {SH_UPDATED[lang]}', sh["applies"]], "", SH_PRIVACY[lang], summary=SH_PRIVACY_SUMMARY[lang]))
     starjars_page(lang)
     page(lang, "news", NEWS[lang]["title"] + " · Star Jars", NEWS[lang]["desc"], news_body(lang), plain=True, og=f"/img/og-starjars-{lang}.jpg")
     page(lang, "guide", GUIDE[lang]["seo"], GUIDE[lang]["desc"], guide_body(lang), plain=True, og=f"/img/og-starjars-{lang}.jpg")
@@ -2034,7 +2294,8 @@ write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 # Guards: no review notes, every page has its twin, and the two hand-kept files are untouched by this script.
 pages = [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("gokyuzu/*.html"), *ROOT.glob("en/sky/*.html"),
-         *ROOT.glob("monarch-rush/*/index.html"), *ROOT.glob("en/monarch-rush/*/index.html")]
+         *ROOT.glob("monarch-rush/*/index.html"), *ROOT.glob("en/monarch-rush/*/index.html"),
+         *ROOT.glob("snake-hunters/*/index.html"), *ROOT.glob("en/snake-hunters/*/index.html")]
 assert not any("REVIEW" in p.read_text(encoding="utf-8") for p in pages), "a REVIEW note is left in a page"
 for key, paths in PAGES.items():
     for lang, path in paths.items():
