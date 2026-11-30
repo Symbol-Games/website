@@ -1557,7 +1557,7 @@ SH_PRIVACY_TR = [
 <ul>
 <li><strong>Oyun hesabı:</strong> Unity'nin verdiği rastgele bir kimlik ve telefonunda saklanan oturum anahtarı. İstersen hesabını Google ya da Apple hesabına bağlayabilirsin; böylece telefon değiştirince arkadaşların ve sonuçların gelir. Bağlarsan o hesabın kimliği Unity'de oyun hesabına bağlanır; e-postanı başka oyunculara göstermeyiz ve sana e-posta göndermeyiz.</li>
 <li><strong>Oyuncu adı:</strong> Google Play Games ya da Game Center'daki adın varsayılan olarak alınır; dilediğin gibi değiştirebilirsin. Ad, arkadaşlarına, rakiplerine ve tablolarda diğer oyunculara görünür. Uygunsuz kelimeler süzülür; başka bir oyuncu adını bildirebilir, incelemede uygunsuz bulunan ad sıfırlanır. İzin yaşının altındaysan adı değiştiremezsin; hazır kelimelerden bir ad verilir.</li>
-<li><strong>Arkadaşlar:</strong> arkadaş kodun, arkadaş isteklerin ve arkadaş listen. Arkadaşların çevrimiçi olup olmadığını ve oyunda nerede olduğunu (örneğin hangi bölgede ya da düelloda) görür.</li>
+<li><strong>Arkadaşlar:</strong> arkadaş kodun, arkadaş isteklerin ve arkadaş listen. Arkadaşların çevrimiçi olup olmadığını ve oyunda nerede olduğunu (örneğin hangi bölgede ya da düelloda) görür. Arkadaşına hazır ifade, enerji hediyesi ve düello daveti (bir oda kodu) yollayabilirsin; ifadeler ve davetler saklanmaz, yalnızca o an iletilir.</li>
 <li><strong>Hazır ifadeler ve enerji hediyeleri:</strong> gönderdiğin ifade ya da hediye, kime ve ne zaman gönderildiği. Sohbet yoktur; serbest metin gönderilemez.</li>
 <li><strong>Düello:</strong> rakibin adını, avcı seviyeni ve oyun sırasında canlı skorunu, kalplerini ve kalan yılan sayını görür. Sonuç (skor, süre, koşunun tohumu, seçtiğin kartlar), hileyi denetlemek ve Versus Ligi puanını hesaplamak için saklanır.</li>
 <li><strong>Haftalık tablolar:</strong> adın, Versus Ligi puanın ve sonsuz moddaki en iyi skorun herkese açık tablolarda görünür.</li>
@@ -1629,9 +1629,9 @@ SH_PRIVACY_TR = [
 <li><strong>Google Analytics:</strong> olay verileri en geç 14 ay sonra silinir. Bunlardan üretilen, kimseyi tanıtmayan toplu sayılar (örneğin günlük oyuncu sayısı) daha uzun kalabilir.</li>
 <li><strong>Çökme raporları:</strong> 90 gün.</li>
 <li><strong>Oyun hesabı, oyuncu adı ve arkadaş listesi:</strong> Ayarlar'dan silene ya da bize yazıp silinmesini isteyene kadar; 24 ay hiç oturum açmazsan kendiliğinden silinir.</li>
-<li><strong>Düello sonuçları:</strong> 90 gün. Versus Ligi'nin haftalık sıralaması hafta bitince silinir; yalnızca geçen haftaki sonucun bir hafta daha tutulur.</li>
+<li><strong>Düello sonuçları:</strong> 90 gün; hile şüphesiyle ayrılan sonuçlar (düello ya da Sonsuz skoru) da 90 gün.</li>
 <li><strong>Enerji hediyeleri:</strong> bir arkadaşının yolladığı hediye, oyununu açıp alana kadar sunucuda bekler (kimden geldiği ve ne zaman yollandığı); alınınca ya da en geç 7 gün sonra silinir. Günde bir hediye sınırı için yolladığın gün bir gün tutulur.</li>
-<li><strong>Haftalık tablolar:</strong> hafta bitince sıfırlanır.</li>
+<li><strong>Haftalık tablolar:</strong> Versus Ligi ve Sonsuz tabloları her pazartesi sıfırlanır; eski haftalar saklanmaz.</li>
 <li><strong>Ad bildirimleri:</strong> inceleme bittikten sonra en geç 90 gün.</li>
 <li><strong>Birlikte oyun:</strong> Relay oyun trafiğini saklamaz; oda bilgisi oyun bitince silinir.</li>
 <li><strong>Firebase kurulum kimliği:</strong> 270 gün kullanılmazsa Firebase tarafından silinir.</li>
@@ -1701,7 +1701,7 @@ SH_PRIVACY_EN_1 = [
 <ul>
 <li><strong>Game account:</strong> a random ID issued by Unity and a session key stored on your phone. If you wish, you can link your account to a Google or Apple account, so that your friends and results come with you when you change phone. If you do link it, that account's ID is connected to your game account at Unity; we do not show your email address to other players and we do not send you emails.</li>
 <li><strong>Player name:</strong> by default, your name is taken from Google Play Games or Game Center; you can change it to whatever you like. Your name is visible to your friends, your opponents and, on the leaderboards, to other players. Inappropriate words are filtered out; another player can report a name, and a name found to be inappropriate on review is reset. If you are under the permitted age, you cannot change your name; you will be given a name made up of preset words.</li>
-<li><strong>Friends:</strong> your friend code, your friend requests and your friends list. Your friends can see whether you are online and where you are in the game (for example, which region or duel you are in).</li>
+<li><strong>Friends:</strong> your friend code, your friend requests and your friends list. Your friends can see whether you are online and where you are in the game (for example, which region or duel you are in). You can send a friend a preset emote, an energy gift, and a duel invitation (a room code); emotes and invitations are not stored, they are only delivered at that moment.</li>
 <li><strong>Preset phrases and energy gifts:</strong> the phrase or gift you send, to whom it was sent and when. There is no chat; free text cannot be sent.</li>
 <li><strong>Duels:</strong> your opponent sees your name, your hunter level and, during play, your live score, your hearts and the number of snakes you have left. The result (score, time, the run's seed and the cards you chose) is stored to check for cheating and to calculate your Versus League points.</li>
 <li><strong>Weekly leaderboards:</strong> your name, your Versus League points and your best score in endless mode are shown on public leaderboards.</li>
@@ -1779,9 +1779,9 @@ SH_PRIVACY_EN_3 = [
 <li><strong>Google Analytics:</strong> event data is deleted after 14 months at the latest. Aggregate figures made from it that identify no one (daily player counts, for example) may be kept longer.</li>
 <li><strong>Crash reports:</strong> 90 days.</li>
 <li><strong>Game account, player name and friends list:</strong> until you delete them in Settings or write to us and ask us to delete them; they are deleted automatically if you do not sign in for 24 months.</li>
-<li><strong>Duel results:</strong> 90 days. The Versus League weekly ranking is deleted when the week ends; only last week's result is kept for one more week.</li>
+<li><strong>Duel results:</strong> 90 days; results set aside on suspicion of cheating (a duel or Endless score) are also kept for 90 days.</li>
 <li><strong>Energy gifts:</strong> an energy gift sent by a friend waits on the server until you open your game and collect it (who it came from and when it was sent); it is deleted once collected or after 7 days at the latest. For the one-gift-per-day limit, the day you sent a gift is kept for one day.</li>
-<li><strong>Weekly leaderboards:</strong> reset when the week ends.</li>
+<li><strong>Weekly leaderboards:</strong> the Versus League and Endless leaderboards are reset every Monday; past weeks are not stored.</li>
 <li><strong>Name reports:</strong> for no more than 90 days after the review has been completed.</li>
 <li><strong>Co-op play:</strong> Relay does not store game traffic; room information is deleted when the game ends.</li>
 <li><strong>Firebase installation ID:</strong> deleted by Firebase after 270 days without use.</li>
