@@ -1630,6 +1630,7 @@ SH_PRIVACY_TR = [
 <li><strong>Çökme raporları:</strong> 90 gün.</li>
 <li><strong>Oyun hesabı, oyuncu adı ve arkadaş listesi:</strong> Ayarlar'dan silene ya da bize yazıp silinmesini isteyene kadar; 24 ay hiç oturum açmazsan kendiliğinden silinir.</li>
 <li><strong>Düello sonuçları:</strong> 90 gün. Versus Ligi'nin haftalık sıralaması hafta bitince silinir; yalnızca geçen haftaki sonucun bir hafta daha tutulur.</li>
+<li><strong>Enerji hediyeleri:</strong> bir arkadaşının yolladığı hediye, oyununu açıp alana kadar sunucuda bekler (kimden geldiği ve ne zaman yollandığı); alınınca ya da en geç 7 gün sonra silinir. Günde bir hediye sınırı için yolladığın gün bir gün tutulur.</li>
 <li><strong>Haftalık tablolar:</strong> hafta bitince sıfırlanır.</li>
 <li><strong>Ad bildirimleri:</strong> inceleme bittikten sonra en geç 90 gün.</li>
 <li><strong>Birlikte oyun:</strong> Relay oyun trafiğini saklamaz; oda bilgisi oyun bitince silinir.</li>
@@ -1654,7 +1655,7 @@ SH_PRIVACY_TR = [
 <p>Topladığımız bilgi kategorileri, kaynakları (sen ve telefonun), amaçları ve saklama süreleri yukarıdaki bölümlerde. Hassas kişisel bilgi toplamayız. 16 yaşından küçüklerin bilgilerini bilerek satmaz ya da paylaşmayız.</p>
 <p>Eyaletinin yasası sana hangi bilgileri topladığımızı öğrenme, düzeltilmesini ya da silinmesini isteme, satışı ve paylaşımı reddetme ve reddedilen bir talebe itiraz etme hakları verebilir. Bunun için bize e-postayla yazman yeterli. Bu haklarını kullandığın için sana farklı davranmayız.</p>'''),
     ("silme", "Verilerini silmek", f'''
-<p><strong>Çevrimiçi veriler.</strong> Oyunda Ayarlar → Hesap → Çevrimiçi verilerimi sil'e dokun ve onayla: oyun hesabın, adın, arkadaş listen ve düello sonuçların silinir, tablolardaki satırların kalkar ve arkadaşlarının listesinden çıkarsın. Telefonundaki ilerlemen kalır. Bize yazarak da silinmesini isteyebilirsin.</p>
+<p><strong>Çevrimiçi veriler.</strong> Oyunda Ayarlar → Hesap → Çevrimiçi verilerimi sil'e dokun ve onayla: oyun hesabın, adın, arkadaş listen, seni bekleyen enerji hediyeleri ve düello sonuçların silinir, tablolardaki satırların kalkar ve arkadaşlarının listesinden çıkarsın. Telefonundaki ilerlemen kalır. Bize yazarak da silinmesini isteyebilirsin.</p>
 <p><strong>Telefonundaki kayıt.</strong> Oyunu telefonundan kaldırırsan ilerlemen, ayarların, yaş grubun, izin tercihlerin ve planlanmış hatırlatmalar silinir.</p>
 <p><strong>İsimsiz istatistikler.</strong> Kimseye bağlı olmadıkları için tek tek silinemezler. Ayarlar → Oyun verileri'ni kapatınca telefonunda bekleyen sayılar silinir ve yenisi gönderilmez.</p>
 <p><strong>Kalanlar.</strong> Firebase Analytics ve Crashlytics kayıtları adına değil, oyunun telefondaki kopyasına özgü kimliklere bağlıdır ve yukarıdaki sürelerle kendiliğinden silinir. Reklam ortakları reklam için işledikleri bilgileri kendi politikalarına göre saklar ve siler; telefonunun ayarlarından reklam kimliğini silebilir ya da sıfırlayabilirsin. Apple ve Google satın alma kayıtlarını kendi politikalarına göre tutar. Bir sorun ya da istek için {mailto("Snake Hunters veri silme", PRIVACY_MAIL)} adresine yazabilirsin; yazışmamız iş bittikten sonra en geç bir yıl içinde silinir.</p>'''),
@@ -1779,6 +1780,7 @@ SH_PRIVACY_EN_3 = [
 <li><strong>Crash reports:</strong> 90 days.</li>
 <li><strong>Game account, player name and friends list:</strong> until you delete them in Settings or write to us and ask us to delete them; they are deleted automatically if you do not sign in for 24 months.</li>
 <li><strong>Duel results:</strong> 90 days. The Versus League weekly ranking is deleted when the week ends; only last week's result is kept for one more week.</li>
+<li><strong>Energy gifts:</strong> an energy gift sent by a friend waits on the server until you open your game and collect it (who it came from and when it was sent); it is deleted once collected or after 7 days at the latest. For the one-gift-per-day limit, the day you sent a gift is kept for one day.</li>
 <li><strong>Weekly leaderboards:</strong> reset when the week ends.</li>
 <li><strong>Name reports:</strong> for no more than 90 days after the review has been completed.</li>
 <li><strong>Co-op play:</strong> Relay does not store game traffic; room information is deleted when the game ends.</li>
@@ -1803,7 +1805,7 @@ SH_PRIVACY_EN_3 = [
 <p>The categories of information we collect, their sources (you and your phone), purposes and retention periods are in the sections above. We collect no sensitive personal information. We do not knowingly sell or share the information of anyone under 16.</p>
 <p>Your state's law may give you the right to know what information we collect, to have it corrected or deleted, to opt out of sale and sharing, and to appeal a refused request. Just email us. We won't treat you differently for using these rights.</p>'''),
     ("deleting", "Deleting your data", f'''
-<p><strong>Online data.</strong> In the game, tap Settings → Account → Delete my online data and confirm: your game account, your name, your friends list and your duel results are deleted, your entries on the leaderboards are removed and you disappear from your friends' lists. Your progress on your phone remains. You can also ask us to delete it by writing to us.</p>
+<p><strong>Online data.</strong> In the game, tap Settings → Account → Delete my online data and confirm: your game account, your name, friend list, energy gifts waiting for you, and duel results are deleted, your entries on the leaderboards are removed and you disappear from your friends' lists. Your progress on your phone remains. You can also ask us to delete it by writing to us.</p>
 <p><strong>The save on your phone.</strong> If you remove the game from your phone, your progress, settings, age group, consent choices and scheduled reminders are deleted.</p>
 <p><strong>Anonymous statistics.</strong> Because they are not linked to anyone, they cannot be deleted one by one. When you turn off Settings → Game data, the numbers waiting on your phone are deleted and no new ones are sent.</p>
 <p><strong>What remains.</strong> Records in Firebase Analytics and Crashlytics are tied not to your name but to IDs unique to the game's copy on your phone, and they are deleted on their own after the periods above. Ad partners keep and delete what they processed for ads under their own policies; you can delete or reset your advertising ID in your phone's settings. Apple and Google keep records of your purchases under their own policies. For a problem or request you can write to {mailto("Snake Hunters data deletion", PRIVACY_MAIL)}; the emails we exchange are deleted within a year of the matter being closed.</p>'''),
