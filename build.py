@@ -1525,11 +1525,11 @@ MR_L = {"tr": {"privacy": "Monarch Rush gizlilik politikası", "terms": "Monarch
 # ask.py's (Sonnet, checked), its Settings labels are the game's English to come. When the game adds an account, a cloud save, an
 # interstitial or a new SDK, this page changes first.
 
-SH_UPDATED = {"tr": "29 Kasım 2026", "en": "29 November 2026"}
+SH_UPDATED = {"tr": "30 Kasım 2026", "en": "30 November 2026"}
 
 SH_PRIVACY_SUMMARY_TR = ("Kısaca", [
-    "Oynamak için adını, e-postanı ya da telefon numaranı istemeyiz. Oyunda hesap yoktur; ilerlemen yalnızca telefonunda saklanır.",
-    "Sıralama tablosu, sohbet ya da birlikte oyun yoktur: oyundaki hiçbir bilgin başka oyunculara gösterilmez.",
+    "Oynamak için adını, e-postanı ya da telefon numaranı istemeyiz. Oynamak için hesap gerekmez; ilerlemen yalnızca telefonunda saklanır.",
+    "Çevrimiçi özellikleri (arkadaşlar, düello, birlikte oyun, tablolar) kullanırsan adsız bir oyun hesabı açılır; oyuncu adın, skorların ve çevrimiçi durumun diğer oyunculara görünür. Sohbet yoktur.",
     "Türkiye'de, Avrupa Ekonomik Alanı'nda, Birleşik Krallık'ta ve İsviçre'de analitik ve kişiselleştirilmiş reklam yalnızca izin verirsen çalışır.",
     "İzin yaşının altındaysan (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, örneğin Birleşik Krallık'ta 13, Fransa'da 15, Almanya'da 16; diğer ülkelerde 16) izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır.",
     "Satın almaları Apple ve Google yönetir; kart bilgilerini hiç görmeyiz. Bilgilerini para karşılığında satmayız."])
@@ -1544,12 +1544,26 @@ SH_PRIVACY_TR = [
     ("bilgiler", "Hangi bilgileri, neden işliyoruz", '''
 <p>Bilgiler oyun çalışırken, oyunun ve içindeki hizmet sağlayıcı kütüphanelerinin (SDK) yardımıyla otomatik olarak toplanır; bize e-posta yazarsan e-postayla. Hangi bilginin hangi ülkede hangi izinle işlendiği <a href="#hukuki-sebepler">hukuki sebepler</a> ve <a href="#izinler">izinler</a> bölümlerinde.</p>
 <h3>Telefonundaki kayıt</h3>
-<p>İlerlemen (açtığın bölümler ve yıldızların, avcıların ve seviyeleri, çantandaki eşyalar, altının, elmasların ve enerjin, görevlerin, başarımların ve giriş takvimin), ayarların ve izin tercihlerin telefonunda saklanır. Oyunda hesap ve bulut kaydı yoktur: oyun bu kaydı bize ya da bir sunucuya göndermez. Oyunu telefonundan kaldırırsan bu kayıt da silinir.</p>
+<p>İlerlemen (açtığın bölümler ve yıldızların, avcıların ve seviyeleri, çantandaki eşyalar, altının, elmasların ve enerjin, görevlerin, başarımların ve giriş takvimin), ayarların ve izin tercihlerin telefonunda saklanır. Bu kayıt bulutta tutulmaz: oyun onu bize ya da bir sunucuya göndermez. Çevrimiçi özellikleri kullanırsan yalnızca aşağıda yazanlar sunucuda tutulur. Oyunu telefonundan kaldırırsan bu kayıt da silinir.</p>
 <p>Teklifleri ve ödüllü reklam önerilerini sıralamak için oyun, telefonunda oyunu kaç gündür oynadığını, satın alma düzeyini (hiç, az, orta ya da çok), reklam izleme alışkanlığını ve her bölümdeki deneme ve art arda kayıp sayını da tutar. Bunlar fiyatları ve mağazadaki ürünleri değiştirmez; art arda birkaç kez kaybedersen yalnızca sonraki denemenin ilk dalgaları biraz kolaylaşır. Bu bilgiler telefondan çıkmaz; yalnızca satın alma düzeyinin adı, analitik açıksa, bölüm olaylarına eklenir.</p>
 <h3>Yaş sorusu</h3>
 <p>Oyun doğum yılını gerektiği ilk anda sorar: ilk reklamdan önce; Türkiye'de, AEA'da, Birleşik Krallık'ta ve İsviçre'de analitik sorusundan önce; Ayarlar'da bir gizlilik ayarını açmak istediğinde ya da elmasla ilk kez sandık almak istediğinde. "Söylemek istemiyorum" da diyebilirsin. Telefonunda yalnızca yaş grubun (13'ten küçük, izin yaşından küçük ya da daha büyük; izin yaşı Türkiye'de 18, AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, diğer ülkelerde 16) ve 18 yaşında ya da daha büyük olup olmadığın saklanır. Doğum yılın saklanmaz ve hiçbir yere gönderilmez; yaş grubun da bize gelmez. Reklam ortaklarına yalnızca, reklamları buna göre seçmeleri için bir işaret gider (<a href="#cocuklar">çocuklar ve gençler</a>).</p>
 <h3>Hatırlatmalar</h3>
 <p>Oyun, enerjin yeniden dolduğunda ve giriş takviminin ertesi günkü ödülü hazır olduğunda seni uyarmak için telefonunda yerel hatırlatmalar planlar. Bildirim iznini ilk koşundan sonra bir kez sorar, açılışta sormaz. Hatırlatmaları telefonunun kendisi planlar ve gösterir; bunun için hiçbir bilgi telefondan çıkmaz. Telefonunun bildirim ayarlarından istediğin an kapatabilirsin.</p>
+<h3 id="cevrimici">Çevrimiçi oyun</h3>
+<p>Arkadaşlar, düello, birlikte oyun ve haftalık tablolar isteğe bağlıdır. Bunlardan birini ilk kez açtığında oyun, Google Firebase'de senin için adsız bir oyun hesabı açar; e-posta, telefon numarası ya da şifre istemez. İnternet yoksa hiçbir şey gönderilmez.</p>
+<ul>
+<li><strong>Oyun hesabı:</strong> Firebase'in verdiği rastgele bir kimlik ve telefonunda saklanan oturum anahtarı. İstersen hesabını Google ya da Apple hesabına bağlayabilirsin; böylece telefon değiştirince arkadaşların ve sonuçların gelir. Bağlarsan o hesabın kimliği ve e-posta adresi Firebase'de oyun hesabına bağlanır (Apple'da e-postanı gizleyebilirsin); e-postanı başka oyunculara göstermeyiz ve sana e-posta göndermeyiz.</li>
+<li><strong>Oyuncu adı:</strong> Google Play Games ya da Game Center'daki adın varsayılan olarak alınır; dilediğin gibi değiştirebilirsin. Ad, arkadaşlarına, rakiplerine ve tablolarda diğer oyunculara görünür. Uygunsuz kelimeler süzülür; başka bir oyuncu adını bildirebilir, incelemede uygunsuz bulunan ad sıfırlanır. İzin yaşının altındaysan adı değiştiremezsin; hazır kelimelerden bir ad verilir.</li>
+<li><strong>Arkadaşlar:</strong> arkadaş kodun, arkadaş isteklerin ve arkadaş listen. Arkadaşların çevrimiçi olup olmadığını ve oyunda nerede olduğunu (örneğin hangi bölgede ya da düelloda) görür.</li>
+<li><strong>Hazır ifadeler ve enerji hediyeleri:</strong> gönderdiğin ifade ya da hediye, kime ve ne zaman gönderildiği. Sohbet yoktur; serbest metin gönderilemez.</li>
+<li><strong>Düello:</strong> rakibin adını, avcı seviyeni ve oyun sırasında canlı skorunu, kalplerini ve kalan yılan sayını görür. Sonuç (skor, süre, koşunun tohumu, seçtiğin kartlar), hileyi denetlemek ve Versus Ligi puanını hesaplamak için saklanır.</li>
+<li><strong>Haftalık tablolar:</strong> adın, Versus Ligi puanın ve sonsuz moddaki en iyi skorun herkese açık tablolarda görünür.</li>
+<li><strong>Birlikte oyun:</strong> oda kodu, adın ve hazır olup olmadığın ortağına görünür. Oyun sırasında hareketlerin Unity Relay (Unity Gaming Services) sunucuları üzerinden ortağına gider; Relay bunları saklamaz. Bunun için Unity de senin için rastgele bir oyuncu kimliği oluşturur.</li>
+<li><strong>Bildirimler:</strong> bir adı bildirirsen bildirilen ad, senin oyun hesabı kimliğin ve zaman, inceleme için saklanır.</li>
+<li><strong>IP adresi:</strong> Google'ın ve Unity'nin sunucuları bağlantıyı kurmak ve kötüye kullanımı önlemek için IP adresini işler.</li>
+</ul>
+<p>Bu bilgileri yalnızca çevrimiçi özellikleri sağlamak, hileyi ve kötüye kullanımı önlemek için kullanırız; reklam ya da analitik için kullanmayız.</p>
 <h3>Satın almalar</h3>
 <p>Oyunda bazı öğeleri (örneğin elmas, enerji paketleri ve avcılar) gerçek parayla satın alabilirsin. Ödemeyi App Store ya da Google Play alır; kart bilgilerini hiç görmeyiz. Mağazadan yalnızca satın alma makbuzunu (hangi ürün, işlem numarası, zaman) alırız; öğeyi vermek için makbuzu telefonunda doğrularız. Analitik açıksa hangi ürünü aldığın Firebase Analytics'e de gider.</p>
 <p>Elmasla alınan sandıkların içeriği rastgeledir; olasılıkları oyunda sandığın üstünde yazar. Bu sandıklar yalnızca 18 yaşında ya da daha büyük olduğunu söyleyen oyunculara satılır, Belçika'da ve Brezilya'da hiç satılmaz. Koşularda, görevlerde ve reklamla kazandığın sandıklar herkese açıktır. Parayla alınan paketlerde rastgele içerik yoktur.</p>
@@ -1568,6 +1582,8 @@ SH_PRIVACY_TR = [
 <p>Bize e-posta yazarsan, adresini ve mesajını yalnızca cevap vermek ve isteğini yerine getirmek için kullanırız.</p>'''),
     ("hukuki-sebepler", "Hangi hukuki sebeple", table("Her amacın hukuki sebebi", ["Amaç", "KVKK", "GDPR (AEA, Birleşik Krallık, İsviçre)"], [
         ("Satın almalar", "Sözleşmenin kurulması ve ifası (m. 5/2-c)", "Sözleşme (m. 6/1-b)"),
+        ("Çevrimiçi oyun: hesap, ad, arkadaşlar, düello, tablolar, birlikte oyun", "Sözleşmenin kurulması ve ifası (m. 5/2-c)", "Sözleşme (m. 6/1-b)"),
+        ("Hile ve kötüye kullanımın önlenmesi, ad bildirimleri", "Meşru menfaat (m. 5/2-f)", "Meşru menfaat (m. 6/1-f)"),
         ("Destek yazışmaları ve hak başvuruları", "Sözleşmenin ifası; hukuki yükümlülük (m. 5/2-c, ç)", "Sözleşme; hukuki yükümlülük (m. 6/1-b, c)"),
         ("Analitik", "Açık rıza (m. 5/1)", "Rıza (m. 6/1-a)"),
         ("Kişiselleştirilmiş reklam", "Açık rıza (m. 5/1)", "Rıza (m. 6/1-a), Google'ın rıza mesajıyla"),
@@ -1592,21 +1608,26 @@ SH_PRIVACY_TR = [
     ("alicilar", "Kimler alır", '''
 <p>Bilgilerini kimseye para karşılığında satmayız. Yukarıdaki işler için bilgiler şu şirketlere gider:</p>
 <ul>
-<li><strong>Google</strong> (Google LLC ve bağlı şirketleri). Firebase Crashlytics, Remote Config ve Analytics'te Google, bilgileri bizim adımıza ve talimatımızla işleyen <strong>veri işleyendir</strong>. AdMob'da ve Google Play'de Google, bilgileri kendi amaçları için de kullanan ayrı bir <strong>veri sorumlusudur</strong>. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>, <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik</a>, <a href="https://policies.google.com/technologies/partner-sites">Google'ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullandığı</a>.</li>
-<li><strong>Unity</strong> (Unity Technologies ve bağlı şirketleri; ironSource bir Unity şirketidir): reklamlar için LevelPlay, Unity Ads ve ironSource Ads. Unity, reklam verilerinin ayrı bir veri sorumlusudur. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity'nin oyuncu ve uygulama kullanıcısı gizlilik politikası</a>.</li>
-<li><strong>Apple</strong> (Apple Inc. ve bağlı şirketleri): App Store ve satın almalar; Apple ayrı bir veri sorumlusudur. <a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a>.</li>
+<li><strong>Google</strong> (Google LLC ve bağlı şirketleri). Firebase Crashlytics, Remote Config ve Analytics'te ve çevrimiçi oyun için Firebase Authentication, Cloud Firestore ve Cloud Functions'ta Google, bilgileri bizim adımıza ve talimatımızla işleyen <strong>veri işleyendir</strong>. AdMob'da, Google Play'de ve Google Play Games'te Google, bilgileri kendi amaçları için de kullanan ayrı bir <strong>veri sorumlusudur</strong>. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>, <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik</a>, <a href="https://policies.google.com/technologies/partner-sites">Google'ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullandığı</a>.</li>
+<li><strong>Unity</strong> (Unity Technologies ve bağlı şirketleri; ironSource bir Unity şirketidir): reklamlar için LevelPlay, Unity Ads ve ironSource Ads; Unity reklam verilerinin ayrı bir veri sorumlusudur. Birlikte oyun için Unity Gaming Services (Relay ve oyuncu kimliği); Unity burada bizim adımıza işleyen <strong>veri işleyendir</strong>. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity'nin oyuncu ve uygulama kullanıcısı gizlilik politikası</a>.</li>
+<li><strong>Apple</strong> (Apple Inc. ve bağlı şirketleri): App Store, satın almalar, Game Center ve Apple ile giriş; Apple ayrı bir veri sorumlusudur. <a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a>.</li>
 <li><strong>Yöncü Bilişim Çözümleri</strong> (Türkiye): bize yazdığın e-postaları barındıran posta hizmeti. Bizim adımıza işleyen <strong>veri işleyendir</strong>.</li>
 </ul>
-<p><strong>Diğer oyuncular.</strong> Oyunda sıralama tablosu, sohbet ya da birlikte oyun yoktur; bilgilerin başka oyunculara gösterilmez.</p>
+<p><strong>Diğer oyuncular.</strong> Çevrimiçi özellikleri kullanırsan diğer oyuncular oyuncu adını, skorlarını, Versus Ligi puanını ve düellodaki canlı durumunu görür; arkadaşların ayrıca çevrimiçi durumunu görür. Sohbet yoktur.</p>
 <p>Bir yasa ya da yetkili bir makamın kararı gerektirirse bilgileri yetkili kurum ve kuruluşlarla da paylaşırız.</p>'''),
     ("yurt-disi", "Yurt dışına aktarım", '''
-<p>Bilgilerin Türkiye dışında işlenir: analitik, çökme raporları, uzaktan ayarlar ve reklam verileri Google'ın ve Unity'nin başta Amerika Birleşik Devletleri olmak üzere çeşitli ülkelerdeki sunucularında. Bu aktarımlar yukarıda yazılan amaçlarla ve yalnızca yukarıdaki şirketlere yapılır. Türkiye'den yurt dışına aktarım KVKK'nın 9. maddesine tabidir.</p>
+<p>Bilgilerin Türkiye dışında işlenir: analitik, çökme raporları, uzaktan ayarlar, reklam ve çevrimiçi oyun verileri Google'ın ve Unity'nin başta Amerika Birleşik Devletleri olmak üzere çeşitli ülkelerdeki sunucularında. Bu aktarımlar yukarıda yazılan amaçlarla ve yalnızca yukarıdaki şirketlere yapılır. Türkiye'den yurt dışına aktarım KVKK'nın 9. maddesine tabidir.</p>
 <p>AEA'daki, Birleşik Krallık'taki ve İsviçre'deki oyuncular için ABD'ye aktarımlar, alıcı sertifikalıysa (Google gibi) AB-ABD Veri Gizliliği Çerçevesi'ne ve onun Birleşik Krallık ve İsviçre uzantılarına, değilse (Unity gibi) Avrupa Komisyonu'nun standart sözleşme hükümlerine dayanır. Bu güvencelerin bir kopyasını bize yazarak isteyebilirsin.</p>'''),
     ("saklama", "Ne kadar saklıyoruz", '''
 <ul>
 <li><strong>Telefonundaki kayıt, yaş grubun ve izin tercihlerin:</strong> telefonunda, oyunu kaldırana kadar.</li>
 <li><strong>Analitik:</strong> olay verileri en geç 14 ay sonra silinir. Bunlardan üretilen, kimseyi tanıtmayan toplu sayılar (örneğin günlük oyuncu sayısı) daha uzun kalabilir.</li>
 <li><strong>Çökme raporları:</strong> 90 gün.</li>
+<li><strong>Oyun hesabı, oyuncu adı ve arkadaş listesi:</strong> Ayarlar'dan silene ya da bize yazıp silinmesini isteyene kadar; 24 ay hiç oturum açmazsan kendiliğinden silinir.</li>
+<li><strong>Düello sonuçları:</strong> 90 gün. Versus Ligi'nin haftalık sıralaması hafta bitince silinir; yalnızca geçen haftaki sonucun bir hafta daha tutulur.</li>
+<li><strong>Haftalık tablolar:</strong> hafta bitince sıfırlanır.</li>
+<li><strong>Ad bildirimleri:</strong> inceleme bittikten sonra en geç 90 gün.</li>
+<li><strong>Birlikte oyun:</strong> Relay oyun trafiğini saklamaz; oda bilgisi oyun bitince silinir.</li>
 <li><strong>Firebase kurulum kimliği:</strong> 270 gün kullanılmazsa Firebase tarafından silinir.</li>
 <li><strong>Reklam ortakları:</strong> kendi politikalarındaki sürelerle (bağlantılar yukarıda).</li>
 <li><strong>Satın almalar:</strong> aldığın öğeler telefonundaki kaydın parçası olarak saklanır. Apple ve Google kendi satın alma kayıtlarını kendi politikalarına göre tutar.</li>
@@ -1621,31 +1642,33 @@ SH_PRIVACY_TR = [
 <li><strong>E-postayla:</strong> {mailto(to=PRIVACY_MAIL)} adresine yaz.</li>
 <li><strong>Yazılı olarak:</strong> posta adresimizi e-postayla isteyebilirsin.</li>
 </ul>
-<p>Başvurunu en geç 30 gün içinde, ücretsiz ve yazılı olarak (e-postayla) cevaplarız. Kimliğinden emin olmamız gerekirse ek bilgi isteyebiliriz. Oyunda hesap ya da oyuncu adı olmadığı için Firebase'deki ve reklam ortaklarındaki kayıtlar adınla ya da e-postanla değil, yalnızca telefonundaki kuruluma özgü kimliklerle tutulur; bu kayıtları sana bağlayamazsak sana bunu açıklarız.</p>
+<p>Başvurunu en geç 30 gün içinde, ücretsiz ve yazılı olarak (e-postayla) cevaplarız. Kimliğinden emin olmamız gerekirse ek bilgi isteyebiliriz. Çevrimiçi özellikleri kullanmadıysan Firebase'deki ve reklam ortaklarındaki kayıtlar adınla ya da e-postanla değil, yalnızca telefonundaki kuruluma özgü kimliklerle tutulur; bu kayıtları sana bağlayamazsak sana bunu açıklarız. Çevrimiçi hesabın için başvururken oyundaki arkadaş kodunu yazman yeterli.</p>
 <p><strong>Şikâyet.</strong> Başvurun reddedilirse, cevabımızı yetersiz bulursan ya da süresinde cevap vermezsek, cevabı öğrendiğin tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gün içinde <a href="https://www.kvkk.gov.tr">Kişisel Verileri Koruma Kurulu</a>'na şikâyette bulunabilirsin. Avrupa'daysan yaşadığın ülkenin veri koruma otoritesine şikâyette bulunabilirsin.</p>'''),
     ("abd", "ABD'deki oyuncular", '''
 <p>Bilgilerini para karşılığında satmayız. Ancak ABD'nin bazı eyalet yasaları (Kaliforniya'nın CCPA'sı gibi), reklam ortaklarının kişiselleştirilmiş reklam için tanımlayıcıları almasını "satış" ya da "paylaşım" sayar. Bu yasal anlamda, kişiselleştirilmiş reklam için Unity'ye ve Google'a şu kategorilerdeki bilgileri "satmış" ya da "paylaşmış" sayılabiliriz: tanımlayıcılar (reklam kimliği, IP adresi), uygulama içi etkinlik (reklamlarla etkileşim) ve yaklaşık konum. Bunu oyunun Ayarlar'ındaki "Verimi satma, paylaşma" anahtarından, Google'ın mesajından ya da telefonunun reklam ayarlarından reddedebilirsin.</p>
 <p>Topladığımız bilgi kategorileri, kaynakları (sen ve telefonun), amaçları ve saklama süreleri yukarıdaki bölümlerde. Hassas kişisel bilgi toplamayız. 16 yaşından küçüklerin bilgilerini bilerek satmaz ya da paylaşmayız.</p>
 <p>Eyaletinin yasası sana hangi bilgileri topladığımızı öğrenme, düzeltilmesini ya da silinmesini isteme, satışı ve paylaşımı reddetme ve reddedilen bir talebe itiraz etme hakları verebilir. Bunun için bize e-postayla yazman yeterli. Bu haklarını kullandığın için sana farklı davranmayız.</p>'''),
     ("silme", "Verilerini silmek", f'''
-<p><strong>Telefonundaki kayıt.</strong> Oyunda hesap olmadığı için silinecek bir hesap da yoktur. Oyunu telefonundan kaldırırsan ilerlemen, ayarların, yaş grubun, izin tercihlerin ve planlanmış hatırlatmalar silinir.</p>
+<p><strong>Çevrimiçi veriler.</strong> Oyunda Ayarlar → Hesap → Çevrimiçi verilerimi sil'e dokun ve onayla: oyun hesabın, adın, arkadaş listen ve düello sonuçların silinir, tablolardaki satırların kalkar ve arkadaşlarının listesinden çıkarsın. Telefonundaki ilerlemen kalır. Bize yazarak da silinmesini isteyebilirsin.</p>
+<p><strong>Telefonundaki kayıt.</strong> Oyunu telefonundan kaldırırsan ilerlemen, ayarların, yaş grubun, izin tercihlerin ve planlanmış hatırlatmalar silinir.</p>
 <p><strong>Kalanlar.</strong> Firebase Analytics ve Crashlytics kayıtları adına değil, oyunun telefondaki kopyasına özgü kimliklere bağlıdır ve yukarıdaki sürelerle kendiliğinden silinir. Reklam ortakları reklam için işledikleri bilgileri kendi politikalarına göre saklar ve siler; telefonunun ayarlarından reklam kimliğini silebilir ya da sıfırlayabilirsin. Apple ve Google satın alma kayıtlarını kendi politikalarına göre tutar. Bir sorun ya da istek için {mailto("Snake Hunters veri silme", PRIVACY_MAIL)} adresine yazabilirsin; yazışmamız iş bittikten sonra en geç bir yıl içinde silinir.</p>'''),
     ("cocuklar", "Çocuklar ve gençler", f'''
 <p>Snake Hunters 13 yaş ve üzeri içindir; 13 yaşından küçük çocuklara yönelik değildir. Oyun doğum yılını gerektiği ilk anda (ilk reklamdan, analitik sorusundan ya da bir gizlilik ayarını açmadan önce) sorar ve buna göre davranır; "Söylemek istemiyorum" diyen küçük sayılır:</p>
 <ul>
 <li><strong>İzin yaşının altındaysan (Türkiye'de 18; AEA'da ve Birleşik Krallık'ta ülkene göre 13 ile 16 arası, örneğin Birleşik Krallık'ta 13, Fransa'da 15, Almanya'da 16; diğer ülkelerde 16):</strong> izin sorulmaz; analitik ve kişiselleştirilmiş reklam kapalı kalır, iOS'ta takip sorusu gösterilmez. AEA'da, Birleşik Krallık'ta ve İsviçre'de çökme raporları da gönderilmez. Reklamlar ilgi alanlarına göre seçilmez.</li>
 <li><strong>13 yaşından küçüksen:</strong> bunlara ek olarak reklam ortaklarına seni çocuk olarak işlemeleri bildirilir.</li>
+<li><strong>Çevrimiçi oyunda:</strong> izin yaşının altındaysan oyuncu adını değiştiremezsin, hazır kelimelerden bir ad verilir; sohbet zaten yoktur.</li>
 </ul>
 <p>13 yaşından küçük bir çocuğun bilgilerinin bize ulaştığını düşünüyorsan {mailto(to=PRIVACY_MAIL)} adresine yaz; bilgileri sileriz.</p>'''),
     ("guvenlik", "Güvenlik", '''
-<p>Analitik, çökme raporu ve reklam bilgileri telefonunla sunucular arasında şifreli bağlantıyla (HTTPS/TLS) gider. Kart bilgilerini hiç görmeyiz. Bir veri ihlali olursa yasaların istediği şekilde Kurul'a ve gerekirse sana haber veririz.</p>'''),
+<p>Analitik, çökme raporu, reklam ve çevrimiçi oyun bilgileri telefonunla sunucular arasında şifreli bağlantıyla (HTTPS/TLS; birlikte oyun trafiği Relay'de DTLS) gider. Kart bilgilerini hiç görmeyiz. Bir veri ihlali olursa yasaların istediği şekilde Kurul'a ve gerekirse sana haber veririz.</p>'''),
     ("degisiklikler", "Değişiklikler", '''
 <p>Bu politikayı değiştirirsek güncel hâlini bu sayfada, yeni tarihiyle yayınlarız. Yeni bir amaç izin gerektiriyorsa iznini yeniden sorarız.</p>'''),
 ]
 
 SH_PRIVACY_SUMMARY_EN = ("In short", [
-    "We never ask for your name, email or phone number to play. There is no account in the game; your progress is kept only on your phone.",
-    "There are no leaderboards, chat or co-op: none of your information in the game is shown to other players.",
+    "We do not ask for your name, email address or phone number in order to play. You do not need an account to play; your progress is stored only on your phone.",
+    "If you use the online features (friends, duels, co-op play, leaderboards), an anonymous game account is created; your player name, scores and online status are visible to other players. There is no chat.",
     "In Türkiye, the European Economic Area, the UK and Switzerland, analytics and personalised ads run only if you allow them.",
     "If you are under the age of consent (18 in Türkiye; in the EEA and the UK your country's own, between 13 and 16, for example 13 in the UK, 15 in France, 16 in Germany; 16 elsewhere), you are not asked for consent; analytics and personalised ads stay off.",
     "Apple and Google handle purchases; we never see your card details. We don't sell your information for money."])
@@ -1660,12 +1683,26 @@ SH_PRIVACY_EN_1 = [
     ("information", "What information we process, and why", '''
 <p>Information is collected automatically while the game runs, through the game and the service providers' libraries (SDKs) inside it; and by email if you write to us. Which information is processed where and on what basis is in <a href="#legal-bases">legal bases</a> and <a href="#consent">consent</a>.</p>
 <h3>Your save on your phone</h3>
-<p>Your progress (the chapters you've unlocked and your stars, your hunters and their levels, the items in your bag, your gold, gems and energy, your quests, achievements and login calendar), your settings and your consent choices are kept on your phone. There is no account or cloud save in the game: the game doesn't send this save to us or to any server. If you remove the game from your phone, the save is deleted too.</p>
+<p>Your progress (the chapters you've unlocked and your stars, your hunters and their levels, the items in your bag, your gold, gems and energy, your quests, achievements and login calendar), your settings and your consent choices are kept on your phone. This save is not kept in the cloud: the game does not send it to us or to a server. If you use the online features, only the data described below is stored on a server. If you remove the game from your phone, the save is deleted too.</p>
 <p>To rank offers and rewarded-ad suggestions, the game also keeps on your phone how many days you have been playing, your spending level (none, low, medium or high), your habit of watching ads, and the number of attempts and consecutive losses in each chapter. These do not change prices or the products in the store; if you lose several times in a row, only the first waves of the next attempt become a little easier. This information does not leave your phone; only the name of your spending level is added to chapter events if analytics is on.</p>
 <h3>Age question</h3>
 <p>The game asks for your year of birth the first time it needs it: before the first ad; in Türkiye, the EEA, the UK and Switzerland, before the analytics question; when you want to turn on a privacy setting in Settings; or the first time you want to buy a chest with gems. You can also say "Rather not say". Only your age group (under 13, under the age of consent, or older; the age of consent is 18 in Türkiye, your country's own between 13 and 16 in the EEA and the UK, and 16 elsewhere) and whether you are 18 or over are kept on your phone. Your year of birth is never saved or sent anywhere, and your age group doesn't reach us either. Ad partners receive only a signal, so that they choose ads accordingly (<a href="#children">children and teenagers</a>).</p>
 <h3>Reminders</h3>
 <p>The game schedules local reminders on your phone to alert you when your energy has refilled and when the next day's reward in your login calendar is ready. It asks for notification permission once, after your first run, not at launch. Your phone itself schedules and shows the reminders; no information leaves your phone for this. You can turn them off at any time in your phone's notification settings.</p>
+<h3 id="cevrimici">Online play</h3>
+<p>Friends, duels, co-op play and weekly leaderboards are optional. The first time you open any of them, the game creates an anonymous game account for you in Google Firebase; it does not ask for an email address, phone number or password. If there is no internet connection, nothing is sent.</p>
+<ul>
+<li><strong>Game account:</strong> a random ID issued by Firebase and a session key stored on your phone. If you wish, you can link your account to a Google or Apple account, so that your friends and results carry over when you change phones. If you link one, that account's ID and email address are linked to your game account in Firebase (on Apple, you can hide your email address); we do not show your email address to other players and we do not send you emails.</li>
+<li><strong>Player name:</strong> your name from Google Play Games or Game Center is used by default; you can change it to whatever you like. The name is visible to your friends, your opponents and, on the leaderboards, to other players. Inappropriate words are filtered; another player can report a name, and a name found on review to be inappropriate is reset. If you are under the age of consent, you cannot change your name; a name made up of preset words is assigned to you.</li>
+<li><strong>Friends:</strong> your friend code, your friend requests and your friends list. Your friends can see whether you are online and where you are in the game (for example, in which region or in a duel).</li>
+<li><strong>Preset phrases and energy gifts:</strong> the phrase or gift you send, and to whom and when it was sent. There is no chat; free text cannot be sent.</li>
+<li><strong>Duels:</strong> your opponent sees your name, your hunter level and, during the game, your live score, your hearts and the number of snakes you have left. The result (score, time, the seed of the run, the cards you chose) is stored in order to check for cheating and to calculate your Versus League rating.</li>
+<li><strong>Weekly leaderboards:</strong> your name, your Versus League rating and your best score in endless mode appear on public leaderboards.</li>
+<li><strong>Co-op play:</strong> the room code, your name and whether you are ready are visible to your partner. During the game, your moves are sent to your partner via Unity Relay (Unity Gaming Services) servers; Relay does not store them. For this purpose, Unity also creates a random player ID for you.</li>
+<li><strong>Reports:</strong> if you report a name, the reported name, your game account ID and the time are stored for review.</li>
+<li><strong>IP address:</strong> Google's and Unity's servers process your IP address in order to establish the connection and to prevent abuse.</li>
+</ul>
+<p>We use this information only to provide the online features and to prevent cheating and abuse; we do not use it for advertising or analytics.</p>
 <h3>Purchases</h3>
 <p>You can buy some items in the game (gems, energy packs and hunters, for example) with real money. The App Store or Google Play takes the payment; we never see your card details. From the store we receive only the purchase receipt (which product, the transaction ID, the time), which we check on your phone to give you the item. If analytics is on, which product you bought also goes to Firebase Analytics.</p>
 <p>What a chest bought with gems holds is random; its odds are shown on the chest in the game. These chests are sold only to players who say they are 18 or over, and never in Belgium or Brazil. Chests you earn in runs, quests and from ads are open to everyone. Packs bought with money hold nothing random.</p>
@@ -1687,6 +1724,8 @@ SH_PRIVACY_EN_1 = [
 SH_PRIVACY_EN_2 = [
     ("legal-bases", "Legal bases", table("The legal basis for each purpose", ["Purpose", "KVKK", "GDPR (EEA, UK, Switzerland)"], [
         ("Purchases", "Entering into and performing a contract (Art. 5(2)(c))", "Contract (Art. 6(1)(b))"),
+        ("Online play: account, name, friends, duels, leaderboards, co-op play", "Entering into and performing a contract (Art. 5(2)(c))", "Contract (Art. 6(1)(b))"),
+        ("Preventing cheating and abuse, name reports", "Legitimate interests (Art. 5(2)(f))", "Legitimate interests (Art. 6(1)(f))"),
         ("Support emails and rights requests", "Performing a contract; legal obligation (Art. 5(2)(c), (ç))", "Contract; legal obligation (Art. 6(1)(b), (c))"),
         ("Analytics", "Explicit consent (Art. 5(1))", "Consent (Art. 6(1)(a))"),
         ("Personalised ads", "Explicit consent (Art. 5(1))", "Consent (Art. 6(1)(a)), through Google's consent message"),
@@ -1711,15 +1750,15 @@ SH_PRIVACY_EN_2 = [
     ("recipients", "Who receives it", '''
 <p>We don't sell your information to anyone for money. For the purposes above, information goes to these companies:</p>
 <ul>
-<li><strong>Google</strong> (Google LLC and its affiliates). For Firebase Crashlytics, Remote Config and Analytics, Google is our <strong>processor</strong>, acting on our behalf and instructions. For AdMob and Google Play, Google is a separate <strong>controller</strong> that also uses information for its own purposes. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>, <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
-<li><strong>Unity</strong> (Unity Technologies and its affiliates; ironSource is a Unity company): LevelPlay, Unity Ads and ironSource Ads for ads. Unity is a separate controller of ad data. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>.</li>
-<li><strong>Apple</strong> (Apple Inc. and its affiliates): the App Store and purchases; Apple is a separate controller. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+<li><strong>Google</strong> (Google LLC and its affiliates). For Firebase Crashlytics, Remote Config, Analytics and, for online play, Firebase Authentication, Cloud Firestore and Cloud Functions, Google is our <strong>processor</strong>, acting on our behalf and instructions. For AdMob, Google Play and Google Play Games, Google is a separate <strong>controller</strong> that also uses information for its own purposes. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>, <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
+<li><strong>Unity</strong> (Unity Technologies and its affiliates; ironSource is a Unity company): LevelPlay, Unity Ads and ironSource Ads for ads; Unity is a separate controller of ad data. For co-op play, Unity Gaming Services (Relay and a player ID); here Unity is our <strong>processor</strong>, acting on our behalf. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>.</li>
+<li><strong>Apple</strong> (Apple Inc. and its affiliates): the App Store, purchases, Game Center and Sign in with Apple; Apple is a separate controller. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
 <li><strong>Yöncü Bilişim Çözümleri</strong> (Türkiye): the mail service that hosts the emails you send us. It is our <strong>processor</strong>, acting on our behalf.</li>
 </ul>
-<p><strong>Other players.</strong> The game has no leaderboards, chat or co-op; your information is not shown to other players.</p>
+<p><strong>Other players.</strong> If you use the online features, other players can see your player name, your scores, your Versus League rating and your live status in a duel; your friends can also see your online status. There is no chat.</p>
 <p>If a law or a decision of a competent authority requires it, we also share information with the competent authorities.</p>'''),
     ("transfers", "Transfers abroad", '''
-<p>Your information is processed outside Türkiye: analytics, crash reports, remote settings and ad data on Google's and Unity's servers, in several countries, mainly the United States. These transfers are made for the purposes above and only to the companies above. Transfers from Türkiye are subject to Article 9 of the KVKK.</p>
+<p>Your information is processed outside Türkiye: analytics, crash reports, remote settings, ad and online play data on Google's and Unity's servers, in several countries, mainly the United States. These transfers are made for the purposes above and only to the companies above. Transfers from Türkiye are subject to Article 9 of the KVKK.</p>
 <p>For players in the EEA, the UK and Switzerland, transfers to the United States rely on the EU-US Data Privacy Framework and its UK and Swiss extensions where the recipient is certified (such as Google), and otherwise on the European Commission's standard contractual clauses (such as Unity). You can ask us for a copy of these safeguards.</p>'''),
 ]
 
@@ -1729,6 +1768,11 @@ SH_PRIVACY_EN_3 = [
 <li><strong>Your save on your phone, your age group and your consent choices:</strong> on your phone, until you remove the game.</li>
 <li><strong>Analytics:</strong> event data is deleted after 14 months at the latest. Aggregate figures made from it that identify no one (daily player counts, for example) may be kept longer.</li>
 <li><strong>Crash reports:</strong> 90 days.</li>
+<li><strong>Game account, player name and friends list:</strong> until you delete them in Settings or write to us and ask us to delete them; they are deleted automatically if you do not sign in for 24 months.</li>
+<li><strong>Duel results:</strong> 90 days. The Versus League weekly ranking is deleted when the week ends; only last week's result is kept for one more week.</li>
+<li><strong>Weekly leaderboards:</strong> reset when the week ends.</li>
+<li><strong>Name reports:</strong> for no more than 90 days after the review has been completed.</li>
+<li><strong>Co-op play:</strong> Relay does not store game traffic; room information is deleted when the game ends.</li>
 <li><strong>Firebase installation ID:</strong> deleted by Firebase after 270 days without use.</li>
 <li><strong>Ad partners:</strong> for the periods in their own policies (linked above).</li>
 <li><strong>Purchases:</strong> the items you bought are kept as part of the save on your phone. Apple and Google keep their own purchase records under their own policies.</li>
@@ -1743,24 +1787,26 @@ SH_PRIVACY_EN_3 = [
 <li><strong>By email:</strong> write to {mailto(to=PRIVACY_MAIL)}.</li>
 <li><strong>In writing:</strong> ask us for our postal address by email.</li>
 </ul>
-<p>We answer within 30 days, free of charge, in writing (by email). If we need to be sure who you are, we may ask for more information. Because the game has no account or player name, the records at Firebase and at ad partners are held not under your name or email but only under IDs unique to the installation on your phone; if we can't link those records to you, we will explain that to you.</p>
+<p>We answer within 30 days, free of charge, in writing (by email). If we need to be sure who you are, we may ask for more information. If you have not used the online features, the records held in Firebase and by our advertising partners are kept under identifiers specific to the installation on your phone, not under your name or email address; if we cannot link these records to you, we will tell you so. When making a request about your online account, it is enough to give your in-game friend code.</p>
 <p><strong>Complaints.</strong> If your application is refused, you find our answer inadequate or we don't answer in time, you can complain to the <a href="https://www.kvkk.gov.tr">Personal Data Protection Board</a> in Türkiye within 30 days of learning our answer, and in any case within 60 days of your application. If you are in Europe, you can complain to the data protection authority of the country you live in.</p>'''),
     ("us", "Players in the United States", '''
 <p>We don't sell your information for money. But some US state laws (such as California's CCPA) count ad partners receiving identifiers for personalised advertising as a "sale" or "sharing". In that legal sense, we may "sell" or "share" these categories of information with Unity and Google for personalised ads: identifiers (advertising ID, IP address), in-app activity (how you interact with ads) and approximate location. You can opt out with the "Don't sell or share my data" switch in the game's Settings, in Google's message, or in your phone's ad settings.</p>
 <p>The categories of information we collect, their sources (you and your phone), purposes and retention periods are in the sections above. We collect no sensitive personal information. We do not knowingly sell or share the information of anyone under 16.</p>
 <p>Your state's law may give you the right to know what information we collect, to have it corrected or deleted, to opt out of sale and sharing, and to appeal a refused request. Just email us. We won't treat you differently for using these rights.</p>'''),
     ("deleting", "Deleting your data", f'''
-<p><strong>The save on your phone.</strong> The game has no account, so there is no account to delete. If you remove the game from your phone, your progress, settings, age group, consent choices and scheduled reminders are deleted.</p>
+<p><strong>Online data.</strong> In the game, tap Settings → Account → Delete my online data and confirm: your game account, your name, your friends list and your duel results are deleted, your entries on the leaderboards are removed and you disappear from your friends' lists. Your progress on your phone remains. You can also ask us to delete it by writing to us.</p>
+<p><strong>The save on your phone.</strong> If you remove the game from your phone, your progress, settings, age group, consent choices and scheduled reminders are deleted.</p>
 <p><strong>What remains.</strong> Records in Firebase Analytics and Crashlytics are tied not to your name but to IDs unique to the game's copy on your phone, and they are deleted on their own after the periods above. Ad partners keep and delete what they processed for ads under their own policies; you can delete or reset your advertising ID in your phone's settings. Apple and Google keep records of your purchases under their own policies. For a problem or request you can write to {mailto("Snake Hunters data deletion", PRIVACY_MAIL)}; the emails we exchange are deleted within a year of the matter being closed.</p>'''),
     ("children", "Children and teenagers", f'''
 <p>Snake Hunters is for ages 13 and up; it is not directed at children under 13. The game asks for your year of birth the first time it needs it (before the first ad, before the analytics question or before you turn on a privacy setting) and acts on it; "Rather not say" counts as under age:</p>
 <ul>
 <li><strong>If you are under the age of consent (18 in Türkiye; in the EEA and the UK your country's own, between 13 and 16, for example 13 in the UK, 15 in France, 16 in Germany; 16 elsewhere):</strong> no consent is asked; analytics and personalised ads stay off and the iOS tracking prompt is not shown. In the EEA, the UK and Switzerland crash reports are not sent either. Ads are not chosen by your interests.</li>
 <li><strong>Under 13:</strong> in addition, ad partners are told to treat you as a child.</li>
+<li><strong>In online play:</strong> if you are under the age of consent, you cannot change your player name; a name made up of preset words is assigned to you; there is no chat in any case.</li>
 </ul>
 <p>If you think a child under 13 has given us information, write to {mailto(to=PRIVACY_MAIL)} and we will delete it.</p>'''),
     ("security", "Security", '''
-<p>Analytics, crash report and ad information travels between your phone and the servers over encrypted connections (HTTPS/TLS). We never see your card details. If a data breach happens, we notify the Board and, where needed, you, as the law requires.</p>'''),
+<p>Analytics, crash report, advertising and online play information travels between your phone and the servers over an encrypted connection (HTTPS/TLS; co-op play traffic uses DTLS in Relay). We never see your card details. If a data breach happens, we notify the Board and, where needed, you, as the law requires.</p>'''),
     ("changes", "Changes", '''
 <p>If we change this policy, we publish the new version on this page with its new date. If a new purpose needs your consent, we ask for it again.</p>'''),
 ]
