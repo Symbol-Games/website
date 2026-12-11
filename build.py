@@ -20,7 +20,7 @@ MAIL = "support@symbolinteractive.com.tr"
 PRESS_MAIL = "press@symbolinteractive.com.tr"
 PRIVACY_MAIL = "privacy@symbolinteractive.com.tr"  # privacy policy and account deletion
 CONTROLLER = "Cem Tezgelen"  # The law needs it in the privacy policy (KVKK Art. 10, GDPR Art. 13) and nowhere else: the user is not to be named on the site (2026-11-05). That page stays out of search.
-NOINDEX = {"privacy", "mr-privacy", "mr-terms", "sh-privacy"}  # Monarch Rush's pair and Snake Hunters' policy too: the privacy pages name the controller, and the games are not announced yet
+NOINDEX = {"privacy", "mr-privacy", "mr-terms", "sh-privacy", "sh-support"}  # Monarch Rush's pair and Snake Hunters' policy too: the privacy pages name the controller, and the games are not announced yet
 UPDATED = {"tr": "19 Kasım 2026", "en": "19 November 2026"}  # privacy policy, terms and deletion pages
 # What the guides show comes from the game itself: tools/export_game.py writes this file.
 GAMEDATA = json.loads((ROOT / "data" / "game.json").read_text(encoding="utf-8"))
@@ -47,6 +47,7 @@ PAGES = {
     "mr-terms": {"tr": "monarch-rush/kosullar/index.html", "en": "en/monarch-rush/terms/index.html"},
     # Snake Hunters' policy, at the address the game links (HomeUi.PrivacyUrl); allowed by the owner 2026-11-29, kept like Monarch Rush's.
     "sh-privacy": {"tr": "snake-hunters/gizlilik/index.html", "en": "en/snake-hunters/privacy/index.html"},
+    "sh-support": {"tr": "snake-hunters/destek/index.html", "en": "en/snake-hunters/support/index.html"},
     "news": {"tr": "yenilikler.html", "en": "en/news.html"},
     "guide": {"tr": "rehber.html", "en": "en/guide.html"},
     "makingof": {"tr": "yapim-hikayesi.html", "en": "en/making-of.html"},
@@ -1835,6 +1836,48 @@ SH_L = {"tr": {"privacy": "Snake Hunters gizlilik politikası", "applies": "Snak
         "en": {"privacy": "Snake Hunters privacy policy", "applies": "Applies to Snake Hunters on iOS and Android.",
                "privacy_desc": "Privacy policy of Snake Hunters (KVKK notice and GDPR information)."}}
 
+# Snake Hunters' own support page (2026-12-11, release audit): the game's Settings → Destek opens it (HomeUi.SupportUrl). The studio's
+# /destek.html speaks of Star Jars' cloud save; this one tells what Snake Hunters really has (progress on the phone, the online account,
+# reports and blocks). Unannounced: noindex like its privacy page. When the game gets a cloud save, "İlerlemem" changes first.
+SH_SUPPORT = {
+    "tr": f"""<h1>Snake Hunters destek</h1>
+<p class="lede">Bir sorun mu var, bir önerin mi? {mailto("Snake Hunters")} adresine yaz.</p>
+<p>Telefonunun modelini, oyunun Ayarlar ekranının altında yazan sürüm numarasını ve ne olduğunu kısaca anlatırsan daha çabuk yardım edebiliriz.</p>
+<h2>İlerlemem nerede saklanıyor?</h2>
+<p>Telefonunda. Oyunu silersen ilerlemen de silinir. Arkadaşlar, düello ve tablolar için oyun senin adına adsız bir çevrimiçi hesap açar; bu hesapta ilerlemen değil, oyuncu adın, arkadaş listen ve skorların durur.</p>
+<h2>Satın aldığım bir şey görünmüyor</h2>
+<p>Kalıcı satın almalar, aynı App Store ya da Google Play hesabıyla Ayarlar'daki <strong>Satın alımları geri yükle</strong>'ye dokununca geri gelir. Elmas gibi harcanan alımlar gelmediyse bize yaz; satın alma tarihini ve mağazanın gönderdiği makbuzu eklemen yeterli.</p>
+<h2>Para iadesi</h2>
+<p>Ödemeleri mağazalar alır, iadeyi de onlar yapar: App Store için <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google Play için <a href="https://support.google.com/googleplay/answer/2479637">Google Play iade sayfası</a>.</p>
+<h2>Bir oyuncuyu bildirmek ya da engellemek istiyorum</h2>
+<p>Tablolarda bir oyuncunun adına ya da Arkadaşlar'da yüzüne dokun: <strong>Adı uygunsuz</strong>, <strong>Hile yapıyor</strong> ya da <strong>Engelle</strong>'yi seç. Düelloda ya da birlikte oyunda karşılaştığın son üç oyuncu Ayarlar → Hesap → <strong>Son karşılaştıkların</strong>'da durur. Engellediğin oyuncuyu bir daha rastgele düelloda karşına çıkarmayız, adını da göstermeyiz. Üç farklı oyuncu aynı adı bildirirse o ad kendiliğinden hazır bir kelime adına döner. Acil ya da ağır bir durum için bize oyuncunun adı ve saatiyle yaz.</p>
+<h2>Reklam ve gizlilik tercihlerimi değiştirmek istiyorum</h2>
+<p>İzin sorulan ülkelerde Ayarlar'daki <strong>Reklam gizlilik seçenekleri</strong> ve Ayarlar'daki gizlilik satırlarından seçimini istediğin an değiştirebilirsin. Ayrıntılar <a href="{u("sh-privacy", "tr")}">Snake Hunters gizlilik politikasında</a>.</p>
+<h2>Çevrimiçi verilerimi silmek istiyorum</h2>
+<p>Ayarlar → Hesap → <strong>Çevrimiçi verilerimi sil</strong>: oyun hesabın, adın, arkadaş listen ve gönderdiğin bildirimler silinir; telefondaki ilerlemen kalır. Oyunu açamıyorsan bize yaz. Neyin silinip neyin kaldığı <a href="{u("sh-privacy", "tr")}#silme">gizlilik politikasında</a>.</p>
+<h2>Bir hata buldum ya da bir önerim var</h2>
+<p>Çok iyi! {mailto("Snake Hunters")} adresine yaz; ekran görüntüsü eklersen daha da iyi.</p>""",
+    "en": f"""<h1>Snake Hunters support</h1>
+<p class="lede">Something wrong, or an idea to share? Write to {mailto("Snake Hunters")}.</p>
+<p>Telling us your phone model, the version number at the bottom of the game's Settings and what happened helps us help you sooner.</p>
+<h2>Where is my progress saved?</h2>
+<p>On your phone. Deleting the game deletes your progress. For friends, duels and the leaderboards the game opens an anonymous online account for you; it holds your player name, your friends list and your scores, not your progress.</p>
+<h2>Something I bought is missing</h2>
+<p>Permanent purchases come back when you tap <strong>Restore purchases</strong> in Settings with the same App Store or Google Play account. If something you spend, such as gems, did not arrive, write to us with the purchase date and the receipt the store sent you.</p>
+<h2>Refunds</h2>
+<p>The stores take the payments and handle refunds: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> for the App Store, and <a href="https://support.google.com/googleplay/answer/2479637">Google Play's refund page</a> for Google Play.</p>
+<h2>I want to report or block a player</h2>
+<p>Tap a player's name on the leaderboards, or their face in Friends, and choose <strong>Offensive name</strong>, <strong>Cheating</strong> or <strong>Block</strong>. The last three players you met in a duel or co-op are in Settings → Account → <strong>Players you met lately</strong>. A blocked player is never matched with you in a random duel again, and their name is hidden. When three different players report the same name, it turns into a ready-made word name by itself. For anything urgent or serious, write to us with the player's name and the time.</p>
+<h2>Changing my ad and privacy choices</h2>
+<p>In countries where the game asks for consent, <strong>Ad privacy options</strong> and the privacy rows in Settings let you change your choice at any time. The details are in the <a href="{u("sh-privacy", "en")}">Snake Hunters privacy policy</a>.</p>
+<h2>Deleting my online data</h2>
+<p>Settings → Account → <strong>Delete my online data</strong>: your game account, your name, your friends list and the reports you sent are deleted; your progress on the phone stays. If you can't open the game, write to us. What is deleted and what remains is in the <a href="{u("sh-privacy", "en")}#deleting">privacy policy</a>.</p>
+<h2>I found a bug, or I have an idea</h2>
+<p>Great! Write to {mailto("Snake Hunters")}; a screenshot helps a lot.</p>""",
+}
+SH_SUPPORT_T = {"tr": ("Snake Hunters destek", "Snake Hunters (Yılan Avcıları) için destek: satın almalar, iade, oyuncu bildirme ve engelleme, çevrimiçi verileri silme."),
+                "en": ("Snake Hunters support", "Support for Snake Hunters: purchases, refunds, reporting and blocking players, deleting online data.")}
+
 # Launch day: set "live" to True, run build.py, push. /starjars and the demo's end screen (via /demo/stores.js) then show the store links.
 # The demo itself (demo/starjars.html) is built by ~/.cache/star-jars-tools/ads/playable2/build_web.py and only reads this.
 STORES = {"live": False, "ios": "https://apps.apple.com/app/id6830266206", "android": "https://play.google.com/store/apps/details?id=com.symbolinteractive.starjars"}
@@ -2264,6 +2307,7 @@ for lang in ("tr", "en"):
     sh = SH_L[lang]
     page(lang, "sh-privacy", sh["privacy"] + tag, sh["privacy_desc"],
          doc(lang, sh["privacy"], [f'{l["updated"]}: {SH_UPDATED[lang]}', sh["applies"]], "", SH_PRIVACY[lang], summary=SH_PRIVACY_SUMMARY[lang]))
+    page(lang, "sh-support", SH_SUPPORT_T[lang][0] + tag, SH_SUPPORT_T[lang][1], f'<div class="doc single"><article class="prose">{SH_SUPPORT[lang]}</article></div>')
     starjars_page(lang)
     page(lang, "news", NEWS[lang]["title"] + " · Star Jars", NEWS[lang]["desc"], news_body(lang), plain=True, og=f"/img/og-starjars-{lang}.jpg")
     page(lang, "guide", GUIDE[lang]["seo"], GUIDE[lang]["desc"], guide_body(lang), plain=True, og=f"/img/og-starjars-{lang}.jpg")
